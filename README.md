@@ -3,11 +3,11 @@
 Dashboard web interaktif yang menyajikan ulang **Booklet Indikator Strategis Kabupaten Kutai Kartanegara**
 (Triwulan I dan Triwulan II 2026) terbitan BPS Kabupaten Kutai Kartanegara.
 
-🔗 **Situs:** https://bpskukar.github.io/indikator-strategis-bpskukar/
+🔗 **Situs:** https://pintar.datakukar.com/indikator-strategis-bpskukar/
 
 Situs ini adalah **gerbang angka** dari **PINTAR Kukar** — Pusat Informasi & Layanan Statistik
-Terpadu BPS Kabupaten Kutai Kartanegara — bersama beranda pintu (https://bpskukar.github.io/)
-dan gerbang layanan **Katalog Data & PST** (https://bpskukar.github.io/katalog-data-bpskukar/).
+Terpadu BPS Kabupaten Kutai Kartanegara — bersama beranda pintu (https://pintar.datakukar.com/)
+dan gerbang layanan **Katalog Data & PST** (https://pintar.datakukar.com/katalog-data-bpskukar/).
 
 ---
 
@@ -50,7 +50,7 @@ hanya diisi di satu tempat.
 ## Cara memperbarui data
 
 **Lewat Ruang Pegawai (cara yang dianjurkan).** Buka
-https://bpskukar.github.io/katalog-data-bpskukar/admin.html → masuk → tab **Indikator**.
+https://pintar.datakukar.com/katalog-data-bpskukar/admin.html → masuk → tab **Indikator**.
 Pilih bagian di kiri (kartu indikator, deret kemiskinan/PDRB/IPM, kartogram, narasi, teks, …),
 ubah, tekan **Pratinjau** bila ingin melihatnya dulu, lalu **Simpan & terbitkan**. Situs ini
 menampilkan isi baru begitu dimuat ulang. Setiap simpanan tercatat sebagai versi (siapa,

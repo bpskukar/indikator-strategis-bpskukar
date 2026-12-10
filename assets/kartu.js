@@ -134,7 +134,7 @@
       ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(80, 944, W - 160, 2);
       ctx.fillStyle = "rgba(255,255,255,.72)"; ctx.font = "500 22px " + FONT;
       baris(ctx, o.sumber || "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara", W - 160, 1).forEach(function (l) { ctx.fillText(l, 80, 986); });
-      ctx.fillStyle = "#fff"; ctx.font = "700 24px " + FONT; ctx.fillText(o.tautan || "bpskukar.github.io", 80, 1026);
+      ctx.fillStyle = "#fff"; ctx.font = "700 24px " + FONT; ctx.fillText(o.tautan || "pintar.datakukar.com", 80, 1026);
       ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "500 20px " + FONT;
       ctx.fillText("Dibuat " + tglId(), W - 80, 1026); ctx.textAlign = "left";
       return c;
@@ -154,7 +154,7 @@
   }
   function teksWA(o) {
     var t = (o.kalimat || (o.label + " Kutai Kartanegara: " + fmt(o.value, o.dec) + (o.unit ? " " + o.unit : "") + (o.abbr ? " (" + o.abbr + ")" : "")));
-    return t + "\n— PINTAR Kukar, BPS Kabupaten Kutai Kartanegara\n" + (o.tautanPenuh || "https://bpskukar.github.io/indikator-strategis-bpskukar/");
+    return t + "\n— PINTAR Kukar, BPS Kabupaten Kutai Kartanegara\n" + (o.tautanPenuh || "https://pintar.datakukar.com/indikator-strategis-bpskukar/");
   }
   function bagikan(o) {
     return gambar(o).then(keBlob).then(function (blob) {
