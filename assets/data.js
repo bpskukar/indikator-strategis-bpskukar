@@ -1,6 +1,9 @@
 /* ==========================================================================
    DATA — Indikator Strategis Kabupaten Kutai Kartanegara 2026
-   Versi berkas: Triwulan III 2026 (meta.terbit 2026-11-17T06:00:00+08:00).
+   Versi berkas: Triwulan III 2026 (meta.terbit 2026-12-31T00:00:00+08:00).
+   Perbaikan 31 Des 2026: kenaikan komponen IPM 2026 dibanding 2025 (sebelumnya tertulis 0,00)
+   disamakan dengan Tabel 4 BRS No. 74/11/64/Th. XXIX; label "Volume 3" dihapus karena
+   pemutakhiran ini disusun dari rilis BPS, bukan dari booklet.
    Sumber:
      • Booklet Indikator Strategis BPS Kab. Kutai Kartanegara, Volume 1 (TW I 2026) & Volume 2 (TW II 2026)
      • BRS BPS Prov. Kaltim No. 74/11/64/Th. XXIX (5 Nov 2026): IPM 2026 & komponennya per kab/kota
@@ -36,7 +39,7 @@ const DATA = {
     "tw3": {
       "kode": "tw3",
       "nama": "Triwulan III 2026",
-      "volume": "Volume 3, 2026",
+      "volume": "Rilis resmi BPS",
       "terbit": "November 2026",
       "catatan": "Pemutakhiran Triwulan III disusun dari rilis resmi BPS: IPM 2026 beserta komponennya, TPT/TPAK Agustus 2026, dan PDRB triwulan II-2026. Kemiskinan, Gini, IKG, dan penduduk masih angka Triwulan II (rilis 2026-nya belum terbit)."
     }
@@ -165,7 +168,7 @@ const DATA = {
       "icon": "❤️",
       "accent": "#D9534F",
       "note": "Bayi yang lahir 2026 diperkirakan hidup hingga 74,87 tahun — derajat kesehatan masyarakat sudah sangat baik.",
-      "tag": "+0,00 tahun",
+      "tag": "+0,22 tahun",
       "tagType": "good"
     },
     {
@@ -179,7 +182,7 @@ const DATA = {
       "icon": "🏫",
       "accent": "#2C8F8B",
       "note": "Anak usia sekolah diperkirakan menempuh pendidikan hingga jenjang Diploma I–II / semester awal perguruan tinggi.",
-      "tag": "+0,00 tahun",
+      "tag": "+0,13 tahun",
       "tagType": "good"
     },
     {
@@ -193,7 +196,7 @@ const DATA = {
       "icon": "📚",
       "accent": "#6C63A6",
       "note": "Penduduk 25 tahun ke atas rata-rata tamat SMP/sederajat (kelas 9). Selisih dengan HLS 4,47 tahun.",
-      "tag": "+0,00 tahun",
+      "tag": "+0,23 tahun",
       "tagType": "good"
     },
     {
@@ -207,7 +210,7 @@ const DATA = {
       "icon": "🛒",
       "accent": "#4B9E5F",
       "note": "Pengeluaran riil ±Rp13,85 juta per orang per tahun — cermin daya beli masyarakat.",
-      "tag": "+Rp0 ribu",
+      "tag": "+Rp484 ribu",
       "tagType": "good"
     },
     {
@@ -395,25 +398,25 @@ const DATA = {
         "nama": "Umur Harapan Hidup saat Lahir",
         "nilai": "74,87",
         "satuan": "tahun",
-        "delta": "+0,00 tahun"
+        "delta": "+0,22 tahun"
       },
       {
         "nama": "Harapan Lama Sekolah",
         "nilai": "13,98",
         "satuan": "tahun",
-        "delta": "+0,00 tahun"
+        "delta": "+0,13 tahun"
       },
       {
         "nama": "Rata-Rata Lama Sekolah",
         "nilai": "9,51",
         "satuan": "tahun",
-        "delta": "+0,00 tahun"
+        "delta": "+0,23 tahun"
       },
       {
         "nama": "Pengeluaran Riil per Kapita",
         "nilai": "13.849",
         "satuan": "ribu Rp",
-        "delta": "+Rp0 ribu"
+        "delta": "+Rp484 ribu"
       }
     ]
   },
@@ -966,19 +969,19 @@ const DATA = {
     "manusia": [
       [
         "Umur Harapan Hidup — 74,87 tahun",
-        "Bayi yang lahir pada 2026 diperkirakan dapat hidup hingga 74,87 tahun (+0,00 tahun dibanding 2025) — cermin derajat kesehatan masyarakat: akses layanan medis, sanitasi, dan gizi."
+        "Bayi yang lahir pada 2026 diperkirakan dapat hidup hingga 74,87 tahun (+0,22 tahun dibanding 2025) — cermin derajat kesehatan masyarakat: akses layanan medis, sanitasi, dan gizi."
       ],
       [
         "Harapan Lama Sekolah — 13,98 tahun",
-        "Anak usia 7 tahun pada 2026 diharapkan dapat menempuh pendidikan selama 13,98 tahun — setara jenjang Diploma I–II / semester awal perguruan tinggi (+0,00 tahun dibanding 2025)."
+        "Anak usia 7 tahun pada 2026 diharapkan dapat menempuh pendidikan selama 13,98 tahun — setara jenjang Diploma I–II / semester awal perguruan tinggi (+0,13 tahun dibanding 2025)."
       ],
       [
         "Rata-Rata Lama Sekolah — 9,51 tahun",
-        "Penduduk usia 25 tahun ke atas rata-rata bersekolah 9,51 tahun — setara tamat SMP/sederajat (kelas 9) (+0,00 tahun). Selisih 4,47 tahun dengan HLS menunjukkan generasi muda bersekolah lebih lama daripada generasi sebelumnya."
+        "Penduduk usia 25 tahun ke atas rata-rata bersekolah 9,51 tahun — setara tamat SMP/sederajat (kelas 9) (+0,23 tahun). Selisih 4,47 tahun dengan HLS menunjukkan generasi muda bersekolah lebih lama daripada generasi sebelumnya."
       ],
       [
         "Pengeluaran Per Kapita — Rp13.849 ribu",
-        "Pengeluaran riil per kapita yang disesuaikan mencapai sekitar Rp13,85 juta per tahun (+Rp0 ribu dibanding 2025) — **menggambarkan daya beli dan standar hidup** masyarakat."
+        "Pengeluaran riil per kapita yang disesuaikan mencapai sekitar Rp13,85 juta per tahun (+Rp484 ribu dibanding 2025) — **menggambarkan daya beli dan standar hidup** masyarakat."
       ],
       [
         "IPM — 78,13",
@@ -1094,7 +1097,7 @@ const DATA = {
       "manusia": "Indeks Pembangunan Manusia Kutai Kartanegara tahun 2026 mencapai **78,13** — kategori Tinggi, dan meningkat konsisten sejak 2022.",
       "kemiskinan": "Persentase penduduk miskin turun konsisten menjadi **6,72%** pada 2025, namun indeks kedalaman (P1) dan keparahan (P2) justru naik — sinyal bahwa penduduk yang masih miskin berada semakin jauh di bawah garis kemiskinan.",
       "rekomendasi": "Lima arah kebijakan yang dirumuskan dalam Booklet Indikator Strategis Triwulan II 2026. Klik untuk membuka rinciannya.",
-      "sumber": "Seluruh angka pada halaman ini disalin apa adanya dari Booklet Indikator Strategis Kabupaten Kutai Kartanegara yang diterbitkan BPS Kabupaten Kutai Kartanegara. Halaman ini adalah penyajian ulang dalam bentuk web, bukan publikasi resmi BPS."
+      "sumber": "Angka pada halaman ini disalin apa adanya dari Booklet Indikator Strategis Kabupaten Kutai Kartanegara terbitan BPS Kabupaten Kutai Kartanegara; pemutakhiran Triwulan III 2026 berasal dari Berita Resmi Statistik dan tabel BPS Provinsi Kalimantan Timur. Halaman ini adalah penyajian ulang dalam bentuk web, bukan publikasi resmi BPS."
     },
     "peta": {
       "judul": "Peta Sebaran Kabupaten/Kota di Kalimantan Timur, 2025",
@@ -1128,6 +1131,10 @@ const DATA = {
     }
   },
   "pembaruan": {
+    "dasar": {
+      "ipm": { "tahun": 2025, "uhh": 74.65, "hls": 13.85, "rls": 9.28, "ppp": 13365 },
+      "naker": { "tahun": 2025, "tpt": 4.4 }
+    },
     "pdrbTw": {
       "periode": "TW II-2026",
       "pada": "2026-11-16T22:00:00.000Z",
@@ -1150,8 +1157,8 @@ const DATA = {
     }
   },
   "meta": {
-    "terbit": "2026-11-17T06:00:00+08:00",
-    "versi_berkas": "tw3-2026",
+    "terbit": "2026-12-31T00:00:00+08:00",
+    "versi_berkas": "tw3-2026b",
     "catatan": "Pemutakhiran Triwulan III 2026 dari rilis resmi BPS (IPM 2026, TPT/TPAK Agustus 2026, PDRB TW II-2026)."
   }
 };

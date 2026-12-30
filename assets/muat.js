@@ -72,9 +72,20 @@ window.INDIKATOR = (function () {
       var cache = baca(KUNCI_CACHE);
       if (r === undefined && cache && sahih(cache.data)) // server gagal → salinan terakhir
         return berkasLebihBaru(cache.diubah_pada) ? dariBerkas(cache) : { data: cache.data, sumber: "cache", versi: cache.versi, diubah_pada: cache.diubah_pada };
-      return { data: awal(), sumber: "awal" };
+      return awal() && awal().meta && awal().meta.terbit ? dariBerkas(null) : { data: awal(), sumber: "awal" };
     });
   }
 
-  return { muat: muat, awal: awal, terhubung: terhubung, sahih: sahih, berkasLebihBaru: berkasLebihBaru, KUNCI_DRAF: KUNCI_DRAF, KUNCI_DEMO: KUNCI_DEMO };
+  /* Isi terbaik yang SUDAH ada di perangkat, tanpa menunggu server: supaya halaman langsung
+     bergambar saat dibuka. Panggil muat() sesudahnya untuk mencocokkan dengan server. */
+  function segera() {
+    var qs = new URLSearchParams(location.search);
+    if (qs.has("pratinjau") || !terhubung()) return null;     // sudah lokal: muat() selesai seketika
+    var c = baca(KUNCI_CACHE);
+    if (c && sahih(c.data)) return berkasLebihBaru(c.diubah_pada) ? dariBerkas(c) : { data: c.data, sumber: "server", versi: c.versi, diubah_pada: c.diubah_pada };
+    var a = awal();
+    return sahih(a) ? { data: a, sumber: a.meta && a.meta.terbit ? "berkas" : "awal", diubah_pada: a.meta && a.meta.terbit } : null;
+  }
+
+  return { muat: muat, segera: segera, awal: awal, terhubung: terhubung, sahih: sahih, berkasLebihBaru: berkasLebihBaru, KUNCI_DRAF: KUNCI_DRAF, KUNCI_DEMO: KUNCI_DEMO };
 })();

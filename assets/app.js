@@ -26,7 +26,7 @@
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   /** Teks dengan **tebal** dan baris baru → HTML aman */
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  const md = (s) => esc(s).replace(/\*\*(?=\S)(.+?\S)\*\*(?!\*)/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
   /** Warna dari data hanya boleh berbentuk #rgb / #rrggbb */
   const warna = (c, def) => (/^#[0-9a-fA-F]{3,8}$/.test(String(c || '')) ? c : def);
@@ -68,10 +68,33 @@
   }
   window.addEventListener('pintar:tema', () => { if (window.__chartsReady) refreshChartTheme(); });
 
+  /* Ikon kartu: isi server menyimpan emoji. Emoji bawaan digambar sebagai ikon garis supaya
+     seragam di semua perangkat; emoji lain yang diisi pegawai tampil apa adanya. */
+  const svg = (d) => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const GARIS = {
+    '👥': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6a6.5 6.5 0 0 1 3 5.4"/>',
+    '📈': '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    '🧑‍🏭': '<path d="M4 17a8 8 0 0 1 16 0"/><path d="M2.5 17h19v3h-19z"/><path d="M10 9.3V6h4v3.3"/>',
+    '🔍': '<circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/>',
+    '🏭': '<path d="M3 21V10l6 4v-4l6 4V4h5v17z"/><path d="M7.5 17.5h1M12 17.5h1M16.5 17.5h1"/>',
+    '⚙': '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/>',
+    '📊': '<path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M12 16.5v-10M17.5 16.5v-7"/>',
+    '💰': '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+    '❤': '<path d="M12 20S4.5 15.4 4.5 9.8A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M8 12h2l1.3-2.5 1.7 4.5 1.2-2H16"/>',
+    '🏫': '<path d="M12 3v5"/><path d="M12 3h4v2.5h-4"/><path d="M4 21V12l8-4 8 4v9"/><path d="M2.5 21h19"/><path d="M10 21v-4.5h4V21"/>',
+    '📚': '<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z"/><path d="M12 6.5v14"/>',
+    '🛒': '<path d="M2.5 4H5l2.3 11h10.4L20 7.5H5.8"/><circle cx="8.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>',
+    '🌟': '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"/>',
+    '⚖': '<path d="M12 4v16M7.5 20h9M5 7h14"/><path d="m5 7-2.5 6h5zM19 7l-2.5 6h5z"/>',
+    '♀♂': '<circle cx="8" cy="9" r="4"/><path d="M8 13v7M5.5 17h5"/><circle cx="16" cy="13" r="4"/><path d="m18.8 10.2 2.7-2.7M18 7.5h3.5V11"/>',
+    '🏚': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="m11 20 1.5-3.5L10.5 14l2-3"/>',
+    '⚠': '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.3h.01"/>'
+  };
+  const ikonKartu = (e) => { const k = String(e || '').replace(/\uFE0F/g, '').trim(); return GARIS[k] ? svg(GARIS[k]) : esc(e); };
+
   const ICON = {
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     luar: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-    bagi: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
+    bagi: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
   };
 
   /** Ambil nilai CSS custom property yang sedang aktif */
@@ -89,16 +112,15 @@
       const mini = (t.hero.mini || []).map((id) => (D.indikator || []).find((x) => x.id === id)).filter(Boolean);
       isi('heroMini', mini.map((it) => `
         <div class="mini">
+          <div class="mini__value">${fmt(angka(it.value), angka(it.dec))}${it.unit === '%' ? '<small>%</small>' : ''}</div>
           <div class="mini__label">${esc(it.label)}</div>
-          <div class="mini__value"><span class="js-count" data-value="${angka(it.value)}" data-dec="${angka(it.dec)}">0</span>${
-            it.unit === '%' ? '<small>%</small>' : ''}</div>
         </div>`).join(''));
     }
     Object.entries(t.pengantar || {}).forEach(([k, v]) => isi('pengantar-' + k, md(v)));
     if (t.peta) { isi('petaJudul', esc(t.peta.judul)); isi('petaSub', esc(t.peta.sub)); isi('petaCatatan', md(t.peta.catatan)); }
     if (t.generasi) { isi('generasiJudul', esc(t.generasi.judul)); isi('generasiSub', esc(t.generasi.sub)); }
     isi('catatanKependudukan', (t.catatanKependudukan || []).map((c) =>
-      `<div class="note"${/^[a-z-]{2,20}$/.test(c.warna || '') ? ` style="border-left-color:var(--${c.warna})"` : ''}><h4>${esc(c.judul)}</h4><p>${md(c.isi)}</p></div>`).join(''));
+      `<div class="note"><h4>${esc(c.judul)}</h4><p>${md(c.isi)}</p></div>`).join(''));
     if (t.penutup) { isi('penutupJudul', esc(t.penutup.judul)); isi('penutupIsi', md(t.penutup.isi)); }
     isi('catatanSumber', '<strong>Catatan angka PDRB tahunan:</strong> ' + md(t.catatanSumber || ''));
     if (t.footer) { isi('footerDeskripsi', md(t.footer.deskripsi)); isi('footerSlogan', md(t.footer.slogan)); }
@@ -141,7 +163,7 @@
                data-only="${esc(it.hanya || '')}"
                data-text="${esc((it.label + ' ' + it.abbr + ' ' + it.note + ' ' + it.id).toLowerCase())}">
         <div class="kpi__top">
-          <div class="kpi__icon" aria-hidden="true">${esc(it.icon)}</div>
+          <div class="kpi__icon" aria-hidden="true">${ikonKartu(it.icon)}</div>
           <div>
             <div class="kpi__label">${esc(it.label)}</div>
             <div class="kpi__abbr">${esc(it.abbr)}</div>
@@ -155,10 +177,10 @@
         <p class="kpi__note">${md(it.note)}</p>
         ${it.tag ? `<span class="kpi__tag ${it.tagType === 'good' || it.tagType === 'warn' ? it.tagType : ''}">${esc(it.tag)}</span>` : ''}
         <div class="kpi__aksi">
-          <a href="${T.katalog}?q=${q}" title="Cari data lengkapnya di Katalog Data PST">Minta data lengkap ${ICON.luar}</a>
-          <a href="${T.katalog}?tanya=${tanya}" data-tanya="${esc('berapa ' + it.label + ' Kukar?')}" title="Tanyakan ke asisten PST — terbuka di halaman ini">Tanya PST</a>
-          <a href="${T.katalog}glosarium.html#${esc(glos)}" title="Definisi, cara menghitung, dan cara membaca angka ini">Apa ini?</a>
-          <button type="button" class="kpi__bagi" data-bagi="${esc(it.id)}" title="Unduh atau bagikan kartu angka ini (PNG)">${ICON.bagi} Bagikan kartu</button>
+          <a href="${T.katalog}?q=${q}" title="Cari data lengkapnya di Katalog Data PST">Minta data</a>
+          <a href="${T.katalog}glosarium.html#${esc(glos)}" title="Definisi, cara menghitung, dan cara membaca angka ini">Artinya</a>
+          <a href="${T.katalog}?tanya=${tanya}" data-tanya="${esc('berapa ' + it.label + ' Kukar?')}" title="Tanyakan ke asisten PST — terbuka di halaman ini">Tanya</a>
+          <button type="button" class="kpi__bagi" data-bagi="${esc(it.id)}" title="Unduh atau bagikan kartu angka ini (PNG)" aria-label="Bagikan kartu ${esc(it.label)}">${ICON.bagi}</button>
         </div>
       </article>`;
     }).join('');
@@ -181,9 +203,9 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-bagi]'); if (!b || !window.KARTU) return;
     const it = (D.indikator || []).find((x) => x.id === b.dataset.bagi); if (!it) return;
-    const awal = b.innerHTML; b.disabled = true; b.textContent = 'Menyiapkan…';
-    KARTU.bagikan(opsiKartu(it)).then((r) => { b.textContent = r === 'diunduh' ? 'Kartu diunduh ✓' : r === 'dibagikan' ? 'Dibagikan ✓' : 'Bagikan kartu'; })
-      .catch(() => { b.textContent = 'Gagal membuat kartu'; })
+    const awal = b.innerHTML; b.disabled = true; b.textContent = '…';
+    KARTU.bagikan(opsiKartu(it)).then((r) => { b.textContent = r === 'diunduh' || r === 'dibagikan' ? '✓' : ''; if (!b.textContent) b.innerHTML = awal; })
+      .catch(() => { b.textContent = 'Gagal'; })
       .then(() => { b.disabled = false; setTimeout(() => { b.innerHTML = awal; }, 2500); });
   });
 
@@ -220,7 +242,7 @@
   function countUp(el) {
     const target = parseFloat(el.dataset.value);
     const dec    = parseInt(el.dataset.dec, 10) || 0;
-    const dur    = 1100;
+    const dur    = 700;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduce) { el.textContent = fmt(target, dec); return; }
@@ -256,11 +278,11 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => {
         if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('is-in'), Math.min(i * 45, 260));
+          setTimeout(() => e.target.classList.add('is-in'), Math.min(i * 30, 120));
           io.unobserve(e.target);
         }
       });
-    }, { threshold: .12, rootMargin: '0px 0px -40px' });
+    }, { threshold: 0, rootMargin: '0px 0px 260px' });   /* mulai sebelum masuk layar */
 
     $$('.reveal', root).forEach((el) => io.observe(el));
   }
@@ -306,7 +328,14 @@
     }).join('');
 
     $$('.region', el).forEach((btn) => {
-      const pick = () => { state.mapFocus = btn.dataset.nama; renderMap(); renderRegionDetail(); };
+      /* cukup memindah penanda: menggambar ulang peta di sini membuat kotak di bawah kursor
+         berganti terus dan memicu 'mouseenter' lagi tanpa henti */
+      const pick = () => {
+        if (state.mapFocus === btn.dataset.nama) return;
+        state.mapFocus = btn.dataset.nama;
+        $$('.region', el).forEach((r) => r.classList.toggle('is-focus', r === btn));
+        renderRegionDetail();
+      };
       btn.addEventListener('click', pick);
       btn.addEventListener('mouseenter', pick);
     });
@@ -341,6 +370,7 @@
   /* ---------------- Chart.js ---------------- */
 
   const charts = {};
+  if (window.Chart) Chart.defaults.locale = 'id-ID';   /* 60.000 dan 1,4 — bukan 60,000 dan 1.4 */
   const deret = (arr) => (arr || []).map((v) => angka(v));
 
   function baseOptions() {
@@ -359,7 +389,7 @@
           position: 'bottom',
           labels: {
             color: tick, usePointStyle: true, pointStyle: 'circle',
-            boxWidth: 8, padding: 16,
+            boxWidth: 8, boxHeight: 8, pointStyleWidth: 15, padding: 18,
             font: { family: 'Plus Jakarta Sans, sans-serif', size: 12, weight: '600' }
           }
         },
@@ -513,7 +543,7 @@
         labels: (k.label || []).map(String),
         datasets: [
           { type: 'bar', label: 'P1 — Indeks Kedalaman Kemiskinan', data: deret(k.p1), backgroundColor: cssVar('--amber'), borderRadius: 5, maxBarThickness: 34, order: 2 },
-          { type: 'bar', label: 'P2 — Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: '#8B5A2B', borderRadius: 5, maxBarThickness: 34, order: 2 },
+          { type: 'bar', label: 'P2 — Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: cssVar('--plum'), borderRadius: 5, maxBarThickness: 34, order: 2 },
           { type: 'line', label: 'P0 — Persentase Penduduk Miskin (%)', data: deret(k.p0), yAxisID: 'y1',
             borderColor: cssVar('--teal'), backgroundColor: cssVar('--teal'),
             borderWidth: 3, tension: .3, pointRadius: 5, pointHoverRadius: 8,
@@ -730,7 +760,7 @@
     el.innerHTML = (D.ipm.komponen || []).map((k) => `
       <div class="row">
         <dt>${esc(k.nama)}</dt>
-        <dd>${esc(k.nilai)} <span style="font-weight:600;font-size:11.5px;color:var(--text-mute)">${esc(k.satuan)}</span>
+        <dd>${esc(k.nilai)} <span class="satuan">${esc(k.satuan)}</span>
           ${k.delta ? `<span class="kpi__tag good" style="margin-left:6px">${esc(k.delta)}</span>` : ''}</dd>
       </div>`).join('');
   }
@@ -751,7 +781,7 @@
     /* periode terbaru yang terpilih saat dibuka; pilihan pengunjung dipertahankan selama masih ada */
     if (kunci.length && (!state.periodeDipilih || !per[state.periode])) state.periode = kunci[kunci.length - 1];
     $$('[data-seg="periode"]').forEach((seg) => {
-      const pendek = seg.closest('.hero__panel');
+      const pendek = seg.closest('.hpanel');
       seg.innerHTML = Object.keys(per).map((k) =>
         `<button type="button" data-value="${esc(k)}"${k === state.periode ? ' class="is-active"' : ''}>${
           esc(pendek ? String(per[k].nama).replace(/\s*\d{4}$/, '') : per[k].nama)}</button>`).join('');
@@ -776,12 +806,12 @@
     const tgl = (iso) => {
       if (!iso) return '';
       const d = new Date(iso);
-      return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Makassar' });
     };
     const ket = {
       server: `Isi versi ${INFO.versi || '-'}${INFO.diubah_pada ? ', diperbarui ' + tgl(INFO.diubah_pada) : ''} — dikelola lewat Ruang Pegawai PST.`,
       cache:  `Server tidak terjangkau; menampilkan salinan terakhir (versi ${INFO.versi || '-'}).`,
-      berkas: `Isi versi berkas ${tgl(INFO.diubah_pada)} (assets/data.js — lebih baru daripada isi server${INFO.server && INFO.server.versi ? ' versi ' + INFO.server.versi : ''}); dikelola lewat GitHub dan Ruang Pegawai PST.`,
+      berkas: `Isi versi berkas ${tgl(INFO.diubah_pada)} (assets/data.js${INFO.server && INFO.server.versi ? ' — lebih baru daripada isi server versi ' + INFO.server.versi : ''}); dikelola lewat GitHub dan Ruang Pegawai PST.`,
       draf:   'PRATINJAU DRAF — belum diterbitkan.',
       demo:   `Mode demo: isi dari simpanan peramban (versi ${INFO.versi || '-'}).`,
       awal:   'Isi dari berkas awal (assets/data.js).'
@@ -796,7 +826,7 @@
     if (pill) {
       const tglPanjang = (iso) => {
         const d = new Date(iso);
-        return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Makassar' });
       };
       const tayang = ['server', 'cache', 'demo', 'berkas'].includes(INFO.sumber) && INFO.diubah_pada ? tglPanjang(INFO.diubah_pada) : '';
       pill.hidden = !tayang;
@@ -804,32 +834,12 @@
     }
   }
 
-  /* ---------------- Navigasi ---------------- */
+  /* ---------------- Navigasi ----------------
+     Bilah dan menu bagian digambar /assets/pintar.js (bersama keempat situs). */
 
   function initNav() {
-    const burger = $('#burger');
-    const drawer = $('#drawer');
-
-    burger.innerHTML = ICON.menu;
-    burger.addEventListener('click', () => drawer.classList.toggle('is-open'));
-    $$('#drawer a').forEach((a) => a.addEventListener('click', () => drawer.classList.remove('is-open')));
-
     // Tautan ke situs saudara (satu domain)
     $$('a[data-pintar]').forEach((a) => { if (T[a.dataset.pintar]) a.href = T[a.dataset.pintar]; });
-
-    // Highlight menu aktif saat menggulir
-    const links = $$('.nav__links a[href^="#"]');
-    const secs  = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-
-    secs.forEach((s) => io.observe(s));
 
     // Tombol ke atas
     const top = $('#toTop');
@@ -923,12 +933,11 @@
     initTheme();
     initNav();
     initControls();
-    $('#tahunFooter').textContent = new Date().getFullYear();
 
-    /* Tunggu server sebentar (≤ 900 ms) supaya angka langsung yang terbaru.
-       Bila lebih lama, gambar dulu dari cadangan, lalu perbarui saat tiba. */
+    /* Gambar seketika dari isi yang sudah ada di perangkat (salinan server terakhir atau
+       berkas data.js, mana yang lebih baru), lalu cocokkan dengan server di belakang.
+       Halaman hanya digambar ulang bila isi server memang berbeda. */
     const muat = (window.INDIKATOR ? window.INDIKATOR.muat() : Promise.resolve(null)).catch(() => null);
-    const jeda = new Promise((ok) => setTimeout(() => ok('jeda'), 900));
     let sudahDigambar = false;
 
     /* Isi terbit di server bisa berasal dari versi berkas yang lebih lama (belum punya kolom
@@ -957,12 +966,13 @@
       else renderVersi();
     };
 
-    Promise.race([muat, jeda]).then((r) => {
-      if (r === 'jeda' || !r) {
-        if (!sudahDigambar) { gambarSemua(); sudahDigambar = true; }
-        muat.then(terima);
-      } else terima(r);
-      document.documentElement.classList.add('siap');
+    const siap = () => document.documentElement.classList.add('siap');
+    const dulu = window.INDIKATOR && window.INDIKATOR.segera ? window.INDIKATOR.segera() : null;
+    if (dulu) { terima(dulu); siap(); }
+    muat.then((r) => {
+      if (r) terima(r);
+      else if (!sudahDigambar) { gambarSemua(); sudahDigambar = true; }
+      siap();
     });
   });
 })();
