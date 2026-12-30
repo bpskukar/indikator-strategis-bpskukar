@@ -40,8 +40,8 @@ const DATA = {
       "kode": "tw3",
       "nama": "Triwulan III 2026",
       "volume": "Rilis resmi BPS",
-      "terbit": "November 2026",
-      "catatan": "Pemutakhiran Triwulan III disusun dari rilis resmi BPS: IPM 2026 beserta komponennya, TPT/TPAK Agustus 2026, dan PDRB triwulan II-2026. Kemiskinan, Gini, IKG, dan penduduk masih memakai angka 2025."
+      "terbit": "Desember 2026",
+      "catatan": "Pemutakhiran Triwulan III disusun dari rilis resmi BPS: IPM 2026 beserta komponennya, TPT/TPAK Agustus 2026, kemiskinan Maret 2026, dan PDRB triwulan III-2026. Gini, IKG, penduduk rentan miskin, dan jumlah penduduk masih memakai angka 2025."
     }
   },
   "indikator": [
@@ -139,7 +139,7 @@ const DATA = {
       "kat": "ekonomi",
       "icon": "📊",
       "accent": "#4B9E5F",
-      "note": "Masih tumbuh, tetapi lebih lambat dari 5,61% pada 2024.",
+      "note": "Masih tumbuh, tetapi lebih lambat dari 5,61% pada 2024. Pada triwulan III-2026 tumbuh 3,32% (y-on-y).",
       "tag": "Melambat",
       "tagType": "warn"
     },
@@ -230,7 +230,7 @@ const DATA = {
     {
       "id": "gini",
       "label": "Koefisien Gini (Gini Rasio)",
-      "abbr": "Gini",
+      "abbr": "Gini · Tahun 2025",
       "value": 0.285,
       "dec": 3,
       "unit": "",
@@ -258,22 +258,22 @@ const DATA = {
     {
       "id": "p0",
       "label": "Persentase Penduduk Miskin",
-      "abbr": "P0 · Tahun 2025",
-      "value": 6.72,
+      "abbr": "P0 · Maret 2026",
+      "value": 6.71,
       "dec": 2,
       "unit": "%",
       "kat": "pemerataan",
       "icon": "🏚️",
       "accent": "#D9534F",
-      "note": "Pada 2025, 6 sampai 7 dari 100 penduduk tergolong miskin.",
-      "tag": "Turun dari 7,28%",
-      "tagType": "good",
+      "note": "Pada Maret 2026, 6 sampai 7 dari 100 penduduk tergolong miskin, yaitu 55,64 ribu jiwa.",
+      "tag": "2025: 6,72%",
+      "tagType": "",
       "hanya": "tw2"
     },
     {
       "id": "rentan",
       "label": "Penduduk Rentan Miskin",
-      "abbr": "Rentan miskin",
+      "abbr": "Rentan miskin · Tahun 2025",
       "value": 18.29,
       "dec": 2,
       "unit": "%",
@@ -313,34 +313,34 @@ const DATA = {
     }
   ],
   "pdrbTriwulan": {
-    "sub": "Perbandingan lima triwulan terakhir, TW II-2025 sampai TW II-2026. Angka 2026 sangat sangat sementara (tabel triwulanan BPS Kaltim, 7 September 2026).",
+    "sub": "Perbandingan lima triwulan terakhir, TW III-2025 sampai TW III-2026. Angka 2026 sangat sangat sementara (tabel triwulanan BPS Kaltim, 7 Desember 2026).",
     "label": [
-      "TW II-2025",
       "TW III-2025",
       "TW IV-2025",
       "TW I-2026",
-      "TW II-2026"
+      "TW II-2026",
+      "TW III-2026"
     ],
     "adhb": [
-      52469.19,
       51461.29,
       54948.47,
       54915,
-      58735.63
+      58735.63,
+      60946.59
     ],
     "adhk": [
-      36732.85,
       36672.09,
       38524.76,
       36769.75,
-      37482.12
+      37482.12,
+      37888.88
     ],
     "lpe": [
-      4.45,
       3.35,
       3.72,
       2.2,
-      2.04
+      2.04,
+      3.32
     ]
   },
   "pdrbTahun": {
@@ -471,52 +471,52 @@ const DATA = {
     }
   ],
   "kemiskinan": {
-    "judul": "P0, P1, dan P2 Kemiskinan 2021–2025",
+    "judul": "P0, P1, dan P2 Kemiskinan 2022–2026",
     "sub": "P0 pada sumbu kanan (%), P1 dan P2 pada sumbu kiri (indeks).",
-    "judulGaris": "Perkembangan Garis Kemiskinan 2021–2025",
+    "judulGaris": "Perkembangan Garis Kemiskinan 2022–2026",
     "subGaris": "Rupiah per kapita per bulan.",
     "label": [
-      "2021",
       "2022",
       "2023",
       "2024",
-      "2025"
+      "2025",
+      "2026"
     ],
     "p0": [
-      7.99,
       7.96,
       7.61,
       7.28,
-      6.72
+      6.72,
+      6.71
     ],
     "p1": [
-      1.22,
       1.18,
       0.91,
       0.65,
-      0.79
+      0.79,
+      1
     ],
     "p2": [
-      0.37,
       0.26,
       0.17,
       0.1,
-      0.15
+      0.15,
+      0.21
     ],
     "garis": [
-      569640,
       605321,
       644570,
       682490,
-      705397
+      705397,
+      768674
     ]
   },
   "banding": {
     "tahunIpm": "2026",
-    "tahunMiskin": "2025",
+    "tahunMiskin": "2026",
     "tahunPenduduk": "2025",
     "tahunTpt": "2026",
-    "tahunLpe": "",
+    "tahunLpe": "Triwulan III 2026",
     "tahunPdrbKapita": "",
     "tahunGini": "",
     "provIpm": 80.09,
@@ -524,12 +524,12 @@ const DATA = {
     "provHls": 14.05,
     "provRls": 10.31,
     "provPpp": 14720,
-    "provMiskin": 5.17,
+    "provMiskin": 5.14,
     "provTpt": 5.23,
-    "provLpe": null,
+    "provLpe": 3.39,
     "provPdrbKapita": null,
     "provGini": 0.312,
-    "sumber": "BPS Provinsi Kalimantan Timur: IPM dan komponennya 2026 (BRS 5 November 2026), TPT Agustus 2026 (BRS 5 November 2026), persentase penduduk miskin Maret 2025, proyeksi penduduk 2025; angka provinsi dari Berita Resmi Statistik BPS Kaltim."
+    "sumber": "BPS: IPM dan komponennya 2026 dan TPT Agustus 2026 (BRS BPS Kaltim, 5 November 2026), persentase penduduk miskin Maret 2026 (tabel BPS, 30 November 2026), pertumbuhan ekonomi triwulan III-2026 y-on-y (tabel dan BRS BPS Kaltim), proyeksi penduduk 2025."
   },
   "wilayah": [
     {
@@ -543,10 +543,11 @@ const DATA = {
       "ppp": 14909,
       "laki": 140.89,
       "perempuan": 124.41,
-      "miskin": 4.44,
+      "miskin": 4.1,
       "row": 1,
       "col": 2,
-      "tpt": 4.55
+      "tpt": 4.55,
+      "lpe": 1.36
     },
     {
       "nama": "Mahakam Ulu",
@@ -559,10 +560,11 @@ const DATA = {
       "ppp": 9843,
       "laki": 17.89,
       "perempuan": 16.85,
-      "miskin": 10.09,
+      "miskin": 9.79,
       "row": 2,
       "col": 1,
-      "tpt": 3.63
+      "tpt": 3.63,
+      "lpe": 4.09
     },
     {
       "nama": "Kutai Timur",
@@ -575,10 +577,11 @@ const DATA = {
       "ppp": 13202,
       "laki": 251.46,
       "perempuan": 218.94,
-      "miskin": 8.07,
+      "miskin": 7.77,
       "row": 2,
       "col": 3,
-      "tpt": 6.15
+      "tpt": 6.15,
+      "lpe": -0.46
     },
     {
       "nama": "Kutai Barat",
@@ -591,10 +594,11 @@ const DATA = {
       "ppp": 12725,
       "laki": 94.57,
       "perempuan": 85.74,
-      "miskin": 8.72,
+      "miskin": 8.53,
       "row": 3,
       "col": 1,
-      "tpt": 5.3
+      "tpt": 5.3,
+      "lpe": 4.57
     },
     {
       "nama": "Kutai Kartanegara",
@@ -607,11 +611,12 @@ const DATA = {
       "ppp": 13849,
       "laki": 438.02,
       "perempuan": 407.6,
-      "miskin": 6.72,
+      "miskin": 6.71,
       "row": 3,
       "col": 2,
       "home": true,
-      "tpt": 4.61
+      "tpt": 4.61,
+      "lpe": 3.32
     },
     {
       "nama": "Bontang",
@@ -624,10 +629,11 @@ const DATA = {
       "ppp": 19326,
       "laki": 97.49,
       "perempuan": 93.22,
-      "miskin": 3.21,
+      "miskin": 2.83,
       "row": 3,
       "col": 3,
-      "tpt": 5.98
+      "tpt": 5.98,
+      "lpe": 2.02
     },
     {
       "nama": "Samarinda",
@@ -640,10 +646,11 @@ const DATA = {
       "ppp": 16890,
       "laki": 439.04,
       "perempuan": 426.27,
-      "miskin": 3.45,
+      "miskin": 3.61,
       "row": 4,
       "col": 2,
-      "tpt": 5.39
+      "tpt": 5.39,
+      "lpe": 5.86
     },
     {
       "nama": "Paser",
@@ -656,10 +663,11 @@ const DATA = {
       "ppp": 13279,
       "laki": 150.12,
       "perempuan": 139.63,
-      "miskin": 8.13,
+      "miskin": 8.01,
       "row": 5,
       "col": 1,
-      "tpt": 4.58
+      "tpt": 4.58,
+      "lpe": 6.26
     },
     {
       "nama": "Penajam Paser Utara",
@@ -672,10 +680,11 @@ const DATA = {
       "ppp": 13987,
       "laki": 205.1,
       "perempuan": 194.93,
-      "miskin": 5.78,
+      "miskin": 6.24,
       "row": 5,
       "col": 2,
-      "tpt": 4.25
+      "tpt": 4.25,
+      "lpe": 7.44
     },
     {
       "nama": "Balikpapan",
@@ -688,10 +697,11 @@ const DATA = {
       "ppp": 18067,
       "laki": 369.83,
       "perempuan": 355.61,
-      "miskin": 1.97,
+      "miskin": 1.94,
       "row": 5,
       "col": 3,
-      "tpt": 5.8
+      "tpt": 5.8,
+      "lpe": 5.46
     }
   ],
   "kecamatan": {
@@ -958,8 +968,8 @@ const DATA = {
         "Dihitung dengan harga tahun dasar 2010, jadi kenaikannya **bukan karena harga naik**. Angka inilah yang dipakai menghitung pertumbuhan ekonomi."
       ],
       [
-        "Laju Pertumbuhan Ekonomi: 3,43%",
-        "Ekonomi Kukar pada 2025 **tumbuh lebih lambat** dari 2024 (5,61%). Booklet menyarankan pengembangan sektor lain di luar pertambangan."
+        "Laju Pertumbuhan Ekonomi 2025: 3,43%",
+        "Ekonomi Kukar pada 2025 **tumbuh lebih lambat** dari 2024 (5,61%). Pada triwulan III-2026 tumbuh 3,32% dibanding triwulan yang sama tahun 2025. Booklet menyarankan pengembangan sektor lain di luar pertambangan."
       ],
       [
         "PDRB Per Kapita: Rp249,11 juta",
@@ -1017,8 +1027,20 @@ const DATA = {
       "BPS Provinsi Kalimantan Timur"
     ],
     [
-      "Tabel statistik [Seri 2010] Triwulanan, PDRB dan laju pertumbuhan menurut kabupaten/kota, Triwulan II-2026 (diperbarui 7 September 2026)",
+      "Berita Resmi Statistik: Pertumbuhan Ekonomi Provinsi Kalimantan Timur Triwulan III-2026 (5 November 2026)",
       "BPS Provinsi Kalimantan Timur"
+    ],
+    [
+      "Tabel statistik [Seri 2010] Triwulanan, PDRB, distribusi, dan laju pertumbuhan menurut kabupaten/kota, Triwulan III-2026 (diperbarui 7 Desember 2026)",
+      "BPS Provinsi Kalimantan Timur"
+    ],
+    [
+      "Tabel statistik jumlah dan persentase penduduk miskin, P1, P2, dan garis kemiskinan Maret 2026 (diperbarui 20 November 2026)",
+      "BPS Kabupaten Kutai Kartanegara"
+    ],
+    [
+      "Tabel statistik persentase penduduk miskin menurut kabupaten/kota 2026 (diperbarui 30 November 2026)",
+      "Badan Pusat Statistik"
     ],
     [
       "Survei Sosial Ekonomi Nasional (Susenas)",
@@ -1040,39 +1062,39 @@ const DATA = {
   "sorotan": {
     "ekonomi": [
       {
-        "judul": "Pertumbuhan Ekonomi Triwulan II-2026 (y-on-y)",
-        "nilai": "2,04%",
+        "judul": "Pertumbuhan Ekonomi Triwulan III-2026 (y-on-y)",
+        "nilai": "3,32%",
         "gaya": "",
-        "ket": "Dibanding TW II-2025. Terhadap TW I-2026 (q-to-q) tumbuh 1,94%."
+        "ket": "Dibanding TW III-2025. Terhadap TW II-2026 (q-to-q) tumbuh 1,09%. Kalimantan Timur tumbuh 3,39% (y-on-y)."
       },
       {
-        "judul": "Pertumbuhan kumulatif Semester I-2026 (c-to-c)",
-        "nilai": "2,12%",
+        "judul": "Pertumbuhan kumulatif Triwulan I–III 2026 (c-to-c)",
+        "nilai": "2,52%",
         "gaya": "",
-        "ket": "PDRB Januari–Juni 2026 dibanding periode yang sama 2025. Sepanjang 2025 ekonomi tumbuh 3,43%."
+        "ket": "PDRB Januari–September 2026 dibanding periode yang sama 2025. Sepanjang 2025 ekonomi tumbuh 3,43%."
       },
       {
         "judul": "Kontribusi terhadap PDRB Kaltim",
-        "nilai": "23,81%",
+        "nilai": "23,73%",
         "gaya": "",
-        "ket": "PDRB ADHB Kukar TW II-2026 Rp58.735,63 miliar dari Rp246.684,12 miliar jumlah 10 kabupaten/kota. Terbesar di Kalimantan Timur."
+        "ket": "PDRB ADHB Kukar TW III-2026 Rp60.946,59 miliar dari Rp256.790,26 miliar jumlah 10 kabupaten/kota. Terbesar di Kalimantan Timur."
       }
     ],
     "kemiskinan": [
       {
-        "judul": "Penduduk miskin 2025",
-        "nilai": "6–7 dari 100",
+        "judul": "Penduduk miskin Maret 2026",
+        "nilai": "55,64 ribu jiwa",
         "gaya": "amber",
-        "ket": "Pada 2025, sekitar 6 sampai 7 dari 100 penduduk tergolong miskin."
+        "ket": "6,71% penduduk Kukar. Pada Maret 2025 jumlahnya 54,99 ribu jiwa (6,72%)."
       },
       {
-        "judul": "Garis kemiskinan 2025",
-        "nilai": "Rp705.397",
+        "judul": "Garis kemiskinan 2026",
+        "nilai": "Rp768.674",
         "gaya": "",
-        "ket": "Naik Rp22.907 dibanding 2024. Penduduk tergolong miskin bila pengeluarannya per bulan di bawah angka ini."
+        "ket": "Naik Rp63.277 dibanding 2025. Penduduk tergolong miskin bila pengeluarannya per bulan di bawah angka ini."
       },
       {
-        "judul": "Penduduk rentan miskin",
+        "judul": "Penduduk rentan miskin 2025",
         "nilai": "18,29%",
         "gaya": "amber",
         "ket": "Penduduk yang tidak miskin, tetapi mudah jatuh miskin bila harga naik atau ekonomi memburuk."
@@ -1095,13 +1117,13 @@ const DATA = {
       "ekonomi": "Produk Domestik Regional Bruto (PDRB) adalah nilai seluruh barang dan jasa yang dihasilkan di suatu wilayah dalam jangka waktu tertentu. PDRB disajikan atas dasar harga berlaku (nominal) dan harga konstan (riil).",
       "kependudukan": "Jumlah penduduk Kutai Kartanegara **terbanyak kedua** di Kalimantan Timur. Sebagian besar berada di usia produktif.",
       "manusia": "Indeks Pembangunan Manusia Kutai Kartanegara tahun 2026 mencapai **78,13**, termasuk kategori Tinggi. Angkanya naik setiap tahun sejak 2022.",
-      "kemiskinan": "Persentase penduduk miskin turun menjadi **6,72%** pada 2025. Namun indeks kedalaman (P1) dan keparahan (P2) naik, artinya pengeluaran penduduk miskin rata-rata makin jauh dari garis kemiskinan.",
+      "kemiskinan": "Persentase penduduk miskin Kutai Kartanegara pada Maret 2026 sebesar **6,71%**, hampir sama dengan tahun 2025 (6,72%). Namun indeks kedalaman (P1) naik dari 0,79 menjadi 1,00 dan keparahan (P2) dari 0,15 menjadi 0,21, artinya pengeluaran penduduk miskin rata-rata makin jauh dari garis kemiskinan.",
       "rekomendasi": "Lima rekomendasi dari Booklet Indikator Strategis Triwulan II 2026. Klik untuk membuka rinciannya.",
-      "sumber": "Angka di halaman ini disalin dari Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara. Pembaruan Triwulan III 2026 diambil dari Berita Resmi Statistik dan tabel BPS Provinsi Kalimantan Timur. Untuk keperluan resmi, gunakan publikasi asli BPS."
+      "sumber": "Angka di halaman ini disalin dari Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara. Pembaruan Triwulan III 2026 diambil dari Berita Resmi Statistik dan tabel statistik di laman BPS. Untuk keperluan resmi, gunakan publikasi asli BPS."
     },
     "peta": {
-      "judul": "Peta Sebaran Kabupaten/Kota di Kalimantan Timur, 2025",
-      "sub": "Kutai Kartanegara ditandai garis tepi tebal. Klik wilayahnya untuk melihat rincian.",
+      "judul": "Peta Kabupaten/Kota di Kalimantan Timur",
+      "sub": "Jumlah penduduk 2025 dan angka kemiskinan Maret 2026. Kutai Kartanegara ditandai garis tepi tebal. Klik wilayahnya untuk melihat rincian.",
       "catatan": "Kutai Kartanegara termasuk **5 besar** wilayah dengan angka kemiskinan tertinggi di Kalimantan Timur."
     },
     "generasi": {
@@ -1132,13 +1154,22 @@ const DATA = {
   },
   "pembaruan": {
     "dasar": {
-      "ipm": { "tahun": 2025, "uhh": 74.65, "hls": 13.85, "rls": 9.28, "ppp": 13365 },
-      "naker": { "tahun": 2025, "tpt": 4.4 }
+      "ipm": {
+        "tahun": 2025,
+        "uhh": 74.65,
+        "hls": 13.85,
+        "rls": 9.28,
+        "ppp": 13365
+      },
+      "naker": {
+        "tahun": 2025,
+        "tpt": 4.4
+      }
     },
     "pdrbTw": {
-      "periode": "TW II-2026",
-      "pada": "2026-11-16T22:00:00.000Z",
-      "oleh": "pemutakhiran dari rilis BPS: Tabel PDRB triwulanan kab/kota BPS Kaltim (7 Sep 2026)"
+      "periode": "TW III-2026",
+      "pada": "2026-12-30T22:59:27.928Z",
+      "oleh": "pemutakhiran dari rilis BPS: Tabel PDRB triwulanan kab/kota BPS Kaltim (7 Des 2026)"
     },
     "ipm": {
       "periode": "2026",
@@ -1152,14 +1183,19 @@ const DATA = {
     },
     "periode": {
       "periode": "Triwulan III 2026",
-      "pada": "2026-11-16T22:00:00.000Z",
+      "pada": "2026-12-30T22:59:27.928Z",
       "oleh": "pemutakhiran dari rilis BPS"
+    },
+    "kemiskinan": {
+      "periode": "2026",
+      "pada": "2026-12-30T22:59:27.928Z",
+      "oleh": "pemutakhiran dari rilis BPS: Tabel kemiskinan BPS Kukar (20 Nov 2026) dan BPS (30 Nov 2026)"
     }
   },
   "meta": {
-    "terbit": "2026-12-31T03:30:00+08:00",
-    "versi_berkas": "tw3-2026d",
-    "catatan": "Pemutakhiran Triwulan III 2026 dari rilis resmi BPS (IPM 2026, TPT/TPAK Agustus 2026, PDRB TW II-2026)."
+    "terbit": "2026-12-31T06:59:00+08:00",
+    "versi_berkas": "tw3-2026e",
+    "catatan": "Pemutakhiran Triwulan III 2026 dari rilis resmi BPS (IPM 2026, TPT/TPAK Agustus 2026, kemiskinan Maret 2026, PDRB TW III-2026)."
   }
 };
 

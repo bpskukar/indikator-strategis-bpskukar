@@ -133,7 +133,7 @@
       /* kaki */
       ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(80, 944, W - 160, 2);
       ctx.fillStyle = "rgba(255,255,255,.72)"; ctx.font = "500 22px " + FONT;
-      baris(ctx, o.sumber || "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara", W - 160, 1).forEach(function (l) { ctx.fillText(l, 80, 986); });
+      baris(ctx, o.sumber || "Sumber: Booklet Indikator Strategis BPS Kukar dan rilis resmi BPS", W - 160, 1).forEach(function (l) { ctx.fillText(l, 80, 986); });
       ctx.fillStyle = "#fff"; ctx.font = "700 24px " + FONT; ctx.fillText(o.tautan || "pintar.datakukar.com", 80, 1026);
       ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "500 20px " + FONT;
       ctx.fillText("Dibuat " + tglId(), W - 80, 1026); ctx.textAlign = "left";

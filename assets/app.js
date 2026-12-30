@@ -678,7 +678,7 @@
       `<div><b>${fmt(rata, m.dec)}</b><span>Rata-rata ${rows.length} kab/kota</span></div>` +
       (prov != null ? `<div><b>${fmt(prov, m.dec)}</b><span>Provinsi Kaltim</span></div>` : '') +
       (terbaik ? `<div><b style="font-size:15px">${esc(terbaik.nama)}</b><span>${m.arah === 'rendah' ? 'Terendah' : 'Tertinggi'}: ${fmt(terbaik.v, m.dec)}${esc(satuan)}</span></div>` : '');
-    $('#bandingSumber').innerHTML = `${esc(m.label)}${th ? ' tahun ' + esc(th) : ''}. ${esc(B.sumber || 'Sumber: BPS Provinsi Kalimantan Timur.')} ` +
+    $('#bandingSumber').innerHTML = `${esc(m.label)}${th ? (/^\d/.test(th) ? ' tahun ' : ', ') + esc(th) : ''}. ${esc(B.sumber || 'Sumber: BPS Provinsi Kalimantan Timur.')} ` +
       `<a href="${T.katalog}glosarium.html#${esc(m.glos)}">Apa itu ${esc(m.label)}?</a>`;
   }
   function buildBandingChart() {
