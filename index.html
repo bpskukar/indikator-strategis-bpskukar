@@ -27,16 +27,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231" data-situs="indikator"></script>
+<script src="/assets/pintar.js?v=20261231b" data-situs="indikator"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
-<link rel="stylesheet" href="assets/style.css?v=20261231">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
+<link rel="stylesheet" href="assets/style.css?v=20261231b">
 </head>
 <body>
 
 <div class="pratinjau" id="spandukPratinjau" hidden>
-  <b>Pratinjau draf.</b> Yang tampil adalah draf dari Ruang Pegawai yang belum diterbitkan — hanya terlihat di peramban ini.
+  <b>Pratinjau draf.</b> Ini draf dari Ruang Pegawai yang belum diterbitkan dan hanya terlihat di peramban ini.
 </div>
 
 <!-- ============================ HERO ============================ -->
@@ -45,7 +45,7 @@
     <div>
       <p class="kicker">BPS Kabupaten Kutai Kartanegara · Indikator Strategis</p>
       <h1 id="heroJudul">Potret <em>pembangunan daerah</em> Kutai Kartanegara dalam angka</h1>
-      <p class="lede" id="heroLede">Ringkasan indikator strategis yang menggambarkan kondisi demografi, ketenagakerjaan, perekonomian, pembangunan manusia, serta pemerataan dan kemiskinan — disarikan dari Booklet Indikator Strategis Triwulan I dan II 2026, dimutakhirkan dengan rilis resmi BPS hingga Triwulan III 2026.</p>
+      <p class="lede" id="heroLede">Angka kependudukan, ketenagakerjaan, ekonomi, pembangunan manusia, dan kemiskinan Kutai Kartanegara. Diambil dari Booklet Indikator Strategis Triwulan I dan II 2026 dan rilis resmi BPS sampai Triwulan III 2026.</p>
       <div class="hero__aksi">
         <a class="btn" href="#ringkasan">Lihat semua indikator</a>
         <a class="btn btn--garis" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a>
@@ -73,7 +73,7 @@
     <div class="controls reveal">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="searchInput" placeholder="Cari indikator… misal: IPM, gini, pengangguran" aria-label="Cari indikator">
+        <input type="search" id="searchInput" placeholder="Cari indikator, misalnya IPM atau pengangguran" aria-label="Cari indikator">
       </div>
       <div class="seg" data-seg="periode" role="group" aria-label="Pilih periode"></div>
     </div>
@@ -86,7 +86,7 @@
 
     <div class="kpi-grid" id="kpiGrid"></div>
     <div class="empty-state" id="kpiEmpty" hidden>
-      Tidak ada indikator yang cocok dengan pencarian atau filter tersebut.
+      Tidak ada indikator yang cocok.
     </div>
     <p class="alur-catatan">
       Di kaki tiap kartu: <b>Minta data</b> membuka Katalog Data PST dengan pencarian yang sudah terisi, <b>Artinya</b> membuka
@@ -296,9 +296,8 @@
     <p class="catatan-sumber" id="catatanSumber"></p>
 
     <div class="alur reveal">
-      <h3>Butuh angka yang lebih rinci dari yang tampil di sini?</h3>
-      <p>Situs ini bagian dari <b>PINTAR Kukar</b> — Pusat Informasi &amp; Layanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara.
-        Angka di sini adalah ringkasan; data lengkapnya, tabel per kecamatan, dan konsultasi dengan pegawai BPS ada di layanan PST.</p>
+      <h3>Perlu data yang lebih rinci?</h3>
+      <p>Data lengkap, tabel per kecamatan, dan konsultasi dengan pegawai BPS tersedia di layanan PST.</p>
       <div class="alur__tombol">
         <a class="btn btn--primary" href="/katalog-data-bpskukar/" data-pintar="katalog">Buka Katalog Data</a>
         <a class="btn btn--ghost" href="/katalog-data-bpskukar/konsultasi.html" data-pintar="konsultasi">Konsultasi daring via Zoom</a>
@@ -311,7 +310,7 @@
 <!-- ============================ FOOTER ============================ -->
 <footer class="kaki">
   <div class="wrap kaki__catatan">
-    <p><b>Indikator Strategis Kukar</b> — <span id="footerDeskripsi"></span> <span id="footerSlogan"></span></p>
+    <p><b>Indikator Strategis Kukar.</b> <span id="footerDeskripsi"></span> <span id="footerSlogan"></span></p>
     <p id="infoVersi"></p>
   </div>
 </footer>
@@ -323,11 +322,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 <!-- Satu sumber kunci: konfigurasi Supabase dibaca dari situs katalog (satu domain).
      Bila berkas itu tidak ada (mis. dibuka lokal), situs tetap jalan memakai assets/data.js. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231"></script>
-<script src="assets/data.js?v=20261231"></script>
-<script src="assets/muat.js?v=20261231"></script>
-<script src="assets/kartu.js?v=20261231"></script>
-<script src="assets/app.js?v=20261231"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231b"></script>
+<script src="assets/data.js?v=20261231b"></script>
+<script src="assets/muat.js?v=20261231b"></script>
+<script src="assets/kartu.js?v=20261231b"></script>
+<script src="assets/app.js?v=20261231b"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231b" defer></script>
 </body>
 </html>
