@@ -107,14 +107,17 @@
     const isi = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
     if (t.hero) {
-      isi('heroJudul', md(t.hero.judul).replace(/<strong>(.*?)<\/strong>/g, '<em>$1</em>'));
+      isi('heroJudul', md(t.hero.judul).replace(/<\/?strong>/g, ''));
       isi('heroLede', md(t.hero.lede));
+      /* angka utama di papan atas; tiap petak menuju bagian yang menjelaskannya */
+      const BAGIAN = { demografi: 'kependudukan', ekonomi: 'ekonomi', manusia: 'manusia', pemerataan: 'kemiskinan' };
       const mini = (t.hero.mini || []).map((id) => (D.indikator || []).find((x) => x.id === id)).filter(Boolean);
       isi('heroMini', mini.map((it) => `
-        <div class="mini">
-          <div class="mini__value">${fmt(angka(it.value), angka(it.dec))}${it.unit === '%' ? '<small>%</small>' : ''}</div>
-          <div class="mini__label">${esc(it.label)}</div>
-        </div>`).join(''));
+        <a class="papan__i" href="#${BAGIAN[it.kat] || 'ringkasan'}">
+          <span class="papan__l">${esc(it.label)}</span>
+          <span class="papan__n">${fmt(angka(it.value), angka(it.dec))}${it.unit === '%' ? '<small>%</small>' : ''}</span>
+          <span class="papan__k">${esc(it.abbr)}</span>
+        </a>`).join(''));
     }
     Object.entries(t.pengantar || {}).forEach(([k, v]) => isi('pengantar-' + k, md(v)));
     if (t.peta) { isi('petaJudul', esc(t.peta.judul)); isi('petaSub', esc(t.peta.sub)); isi('petaCatatan', md(t.peta.catatan)); }
@@ -290,8 +293,8 @@
   /* ---------------- Kartogram Kalimantan Timur ---------------- */
 
   const SCALE = {
-    penduduk: ['#FFF1DF', '#FFD8A8', '#FBB35E', '#E07A1A', '#B5470A'],
-    miskin:   ['#FDE7E4', '#F8C4BE', '#F09A92', '#E27772', '#A9302B']
+    penduduk: ['#E3EEFB', '#C0D9F5', '#93BCEB', '#6CA2E0', '#1D5FAD'],
+    miskin:   ['#FFF1DF', '#FFD8A8', '#FBB35E', '#EE8A32', '#B5470A']
   };
 
   const totalPenduduk = (w) => angka(w.laki) + angka(w.perempuan);
@@ -314,11 +317,11 @@
       const val  = isPend ? fmt(totalPenduduk(w), 2) : fmt(angka(w.miskin), 2);
       const unit = isPend ? 'ribu jiwa' : '% miskin';
       const bg   = colorFor(w);
-      const gelap = ['#B5470A', '#A9302B'].indexOf(bg) !== -1;   /* sel tergelap tiap skala → teks putih */
+      const gelap = ['#1D5FAD', '#B5470A'].indexOf(bg) !== -1;   /* sel tergelap tiap skala → teks putih */
       return `
         <button type="button"
                 class="region${w.home ? ' is-home' : ''}${w.nama === state.mapFocus ? ' is-focus' : ''}"
-                style="grid-row:${parseInt(w.row, 10) || 1};grid-column:${parseInt(w.col, 10) || 1};background:${bg};color:${gelap ? '#FFFFFF' : '#2E1A12'}"
+                style="grid-row:${parseInt(w.row, 10) || 1};grid-column:${parseInt(w.col, 10) || 1};background:${bg};color:${gelap ? '#FFFFFF' : '#15243A'}"
                 data-nama="${esc(w.nama)}"
                 aria-label="${esc(w.nama)}: ${val} ${unit}">
           <span class="region__name">${esc(w.nama)}</span>
@@ -441,10 +444,10 @@
       data: {
         labels: (src.label || []).map(String),
         datasets: [
-          { type: 'bar', label: 'PDRB ADHB', data: deret(src.adhb), backgroundColor: cssVar('--brand'), borderRadius: 6, maxBarThickness: 42, order: 2 },
-          { type: 'bar', label: 'PDRB ADHK', data: deret(src.adhk), backgroundColor: cssVar('--amber'), borderRadius: 6, maxBarThickness: 42, order: 2 },
+          { type: 'bar', label: 'PDRB ADHB', data: deret(src.adhb), backgroundColor: cssVar('--seri-1'), borderRadius: 6, maxBarThickness: 42, order: 2 },
+          { type: 'bar', label: 'PDRB ADHK', data: deret(src.adhk), backgroundColor: cssVar('--seri-2'), borderRadius: 6, maxBarThickness: 42, order: 2 },
           { type: 'line', label: 'Laju Pertumbuhan Ekonomi (%)', data: deret(src.lpe), yAxisID: 'y1',
-            borderColor: cssVar('--text-soft'), backgroundColor: cssVar('--text-soft'),
+            borderColor: cssVar('--text'), backgroundColor: cssVar('--text'),
             borderWidth: 2.5, tension: .35, pointRadius: 5, pointHoverRadius: 7,
             pointBackgroundColor: cssVar('--surface'), pointBorderWidth: 2.5, order: 1 }
         ]
@@ -471,13 +474,13 @@
         datasets: [{
           label: 'IPM',
           data: nilai,
-          borderColor: cssVar('--brand'),
+          borderColor: cssVar('--seri-1'),
           backgroundColor: (c) => {
             const { ctx: cc, chartArea } = c.chart;
-            if (!chartArea) return 'rgba(237,112,20,.16)';
+            if (!chartArea) return 'rgba(46,123,214,.12)';
             const g = cc.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            g.addColorStop(0, 'rgba(237,112,20,.34)');
-            g.addColorStop(1, 'rgba(237,112,20,.02)');
+            g.addColorStop(0, 'rgba(46,123,214,.22)');
+            g.addColorStop(1, 'rgba(46,123,214,.02)');
             return g;
           },
           fill: true,
@@ -486,7 +489,7 @@
           pointRadius: 6,
           pointHoverRadius: 9,
           pointBackgroundColor: cssVar('--surface'),
-          pointBorderColor: cssVar('--brand'),
+          pointBorderColor: cssVar('--seri-1'),
           pointBorderWidth: 3
         }]
       },
@@ -513,7 +516,7 @@
         labels: D.generasi.map((g) => String(g.nama)),
         datasets: [{
           data: D.generasi.map((g) => angka(g.nilai)),
-          backgroundColor: D.generasi.map((g) => warna(g.warna, '#ED7014')),
+          backgroundColor: D.generasi.map((g, i) => cssVar('--urut-' + Math.min(i + 1, 5))),   /* termuda ke tertua */
           borderColor: cssVar('--surface'),
           borderWidth: 3,
           hoverOffset: 12
@@ -542,10 +545,10 @@
       data: {
         labels: (k.label || []).map(String),
         datasets: [
-          { type: 'bar', label: 'P1: Indeks Kedalaman Kemiskinan', data: deret(k.p1), backgroundColor: cssVar('--amber'), borderRadius: 5, maxBarThickness: 34, order: 2 },
-          { type: 'bar', label: 'P2: Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: cssVar('--plum'), borderRadius: 5, maxBarThickness: 34, order: 2 },
+          { type: 'bar', label: 'P1: Indeks Kedalaman Kemiskinan', data: deret(k.p1), backgroundColor: cssVar('--seri-2'), borderRadius: 5, maxBarThickness: 34, order: 2 },
+          { type: 'bar', label: 'P2: Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: cssVar('--seri-3'), borderRadius: 5, maxBarThickness: 34, order: 2 },
           { type: 'line', label: 'P0: Persentase Penduduk Miskin (%)', data: deret(k.p0), yAxisID: 'y1',
-            borderColor: cssVar('--teal'), backgroundColor: cssVar('--teal'),
+            borderColor: cssVar('--seri-1'), backgroundColor: cssVar('--seri-1'),
             borderWidth: 3, tension: .3, pointRadius: 5, pointHoverRadius: 8,
             pointBackgroundColor: cssVar('--surface'), pointBorderWidth: 3, order: 1 }
         ]
@@ -569,15 +572,15 @@
         labels: (D.kemiskinan.label || []).map(String),
         datasets: [{
           data: deret(D.kemiskinan.garis),
-          borderColor: cssVar('--teal'),
-          backgroundColor: 'rgba(44,143,139,.14)',
+          borderColor: cssVar('--seri-1'),
+          backgroundColor: 'rgba(46,123,214,.12)',
           fill: true,
           borderWidth: 3,
           tension: .35,
           pointRadius: 6,
           pointHoverRadius: 9,
           pointBackgroundColor: cssVar('--surface'),
-          pointBorderColor: cssVar('--teal'),
+          pointBorderColor: cssVar('--seri-1'),
           pointBorderWidth: 3
         }]
       },
@@ -780,18 +783,19 @@
     const kunci = Object.keys(per);
     /* periode terbaru yang terpilih saat dibuka; pilihan pengunjung dipertahankan selama masih ada */
     if (kunci.length && (!state.periodeDipilih || !per[state.periode])) state.periode = kunci[kunci.length - 1];
+    /* papan atas selalu memuat angka terbaru, jadi yang ditulis di sana juga periode terbaru */
+    const baru = per[kunci[kunci.length - 1]] || {};
+    if ($('#periodeTerbaru')) $('#periodeTerbaru').textContent = baru.nama || '';
+    if ($('#periodeSumber')) $('#periodeSumber').textContent = baru.volume ? `${baru.volume}, ${baru.terbit}` : '';
     $$('[data-seg="periode"]').forEach((seg) => {
-      const pendek = seg.closest('.hpanel');
       seg.innerHTML = Object.keys(per).map((k) =>
         `<button type="button" data-value="${esc(k)}"${k === state.periode ? ' class="is-active"' : ''}>${
-          esc(pendek ? String(per[k].nama).replace(/\s*\d{4}$/, '') : per[k].nama)}</button>`).join('');
+          esc(per[k].nama)}</button>`).join('');
     });
   }
 
   function applyPeriode() {
     const p = (D.periode || {})[state.periode] || {};
-    $$('.js-periode-nama').forEach((el) => { el.textContent = p.nama || ''; });
-    $$('.js-periode-vol').forEach((el)  => { el.textContent = p.volume ? `${p.volume} · terbit ${p.terbit}` : ''; });
 
     const cat = $('#periodeCatatan');
     if (cat) cat.textContent = p.catatan || '';
