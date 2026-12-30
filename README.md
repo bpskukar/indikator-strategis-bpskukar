@@ -18,7 +18,7 @@ dan gerbang layanan **Katalog Data & PST** (https://pintar.datakukar.com/katalog
 | **Pemilih periode** | Bandingkan Triwulan I dan Triwulan II 2026. Booklet TW II menambahkan indikator kemiskinan (P0) dan penduduk rentan miskin. |
 | **Pencarian & filter** | Cari indikator berdasarkan nama/keterangan, atau saring berdasarkan kategori (demografi, ketenagakerjaan, ekonomi, pembangunan manusia, pemerataan). |
 | **Grafik interaktif** | 5 grafik Chart.js: PDRB triwulanan & tahunan (kombinasi batang + garis), tren IPM 2021–2025, komposisi generasi, indeks kemiskinan P0/P1/P2, dan garis kemiskinan. |
-| **Peta kartogram Kaltim** | 10 kabupaten/kota dengan pewarnaan choropleth. Bisa dialihkan antara jumlah penduduk dan angka kemiskinan; klik untuk melihat rincian. |
+| **Peta Kaltim** | 10 kabupaten/kota dengan pewarnaan choropleth. Bisa dialihkan antara jumlah penduduk dan angka kemiskinan; klik untuk melihat rincian. |
 | **Bandingkan kab/kota se-Kaltim** | Peringkat Kukar di antara 10 kabupaten/kota untuk IPM & komponennya, kemiskinan, penduduk (2025, BPS Kaltim); indikator lain tampil bila kolomnya diisi (Ruang Pegawai atau Web API). |
 | **Kartu angka siap bagikan** | Tombol panah di tiap kartu indikator: PNG 1080×1080 berlogo PINTAR dengan deret & sumber (`assets/kartu.js`, Web Share di HP). |
 | **Dari angka ke layanan** | Setiap kartu indikator punya tautan *Minta data* (membuka Katalog Data PST dengan pencarian terisi), *Artinya* (glosarium), *Tanya* (membuka asisten PST di halaman ini juga, pertanyaannya langsung terjawab), dan tombol unduh kartu. |
@@ -50,7 +50,7 @@ hanya diisi di satu tempat.
 
 **Lewat Ruang Pegawai (cara yang dianjurkan).** Buka
 https://pintar.datakukar.com/katalog-data-bpskukar/admin.html → masuk → tab **Indikator**.
-Pilih bagian di kiri (kartu indikator, deret kemiskinan/PDRB/IPM, kartogram, narasi, teks, …),
+Pilih bagian di kiri (kartu indikator, deret kemiskinan/PDRB/IPM, peta, narasi, teks, …),
 ubah, tekan **Pratinjau** bila ingin melihatnya dulu, lalu **Simpan & terbitkan**. Situs ini
 menampilkan isi baru begitu dimuat ulang. Setiap simpanan tercatat sebagai versi (siapa,
 kapan, catatan) dan bisa dipulihkan.

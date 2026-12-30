@@ -27,11 +27,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231c" data-situs="indikator"></script>
+<script src="/assets/pintar.js?v=20261231d" data-situs="indikator"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
-<link rel="stylesheet" href="assets/style.css?v=20261231c">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231d">
+<link rel="stylesheet" href="assets/style.css?v=20261231d">
 </head>
 <body>
 
@@ -41,12 +41,17 @@
 
 <!-- ============================ HERO ============================ -->
 <section class="hero hero--tumpu" id="top">
-  <div class="hero__in hero__baris">
+  <div class="hero__in hero__dua">
     <div>
       <h1 id="heroJudul">Potret pembangunan daerah Kutai Kartanegara dalam angka</h1>
       <p class="lede" id="heroLede">Angka kependudukan, ketenagakerjaan, ekonomi, pembangunan manusia, dan kemiskinan Kutai Kartanegara. Diambil dari Booklet Indikator Strategis Triwulan I dan II 2026 dan rilis resmi BPS sampai Triwulan III 2026.</p>
+      <div class="hero__aksi">
+        <a class="btn" href="#ringkasan">Lihat semua indikator</a>
+        <a class="btn btn--garis" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a>
+      </div>
     </div>
-    <div class="hero__aksi"><a class="btn" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a></div>
+    <!-- posisi Kukar di antara 10 kabupaten/kota: dihitung app.js dari D.wilayah -->
+    <div class="hero__gambar posisi" id="posisi"></div>
   </div>
 </section>
 
@@ -142,7 +147,7 @@
       <p class="card__sub" id="petaSub"></p>
 
       <div class="map-shell">
-        <div class="cartogram" id="cartogram"></div>
+        <div class="peta-kaltim" id="cartogram"></div>
         <div class="map-side">
           <div class="legend">
             <span id="legendLo">Sedikit</span>
@@ -322,11 +327,12 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 <!-- Satu sumber kunci: konfigurasi Supabase dibaca dari situs katalog (satu domain).
      Bila berkas itu tidak ada (mis. dibuka lokal), situs tetap jalan memakai assets/data.js. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231c"></script>
-<script src="assets/data.js?v=20261231c"></script>
-<script src="assets/muat.js?v=20261231c"></script>
-<script src="assets/kartu.js?v=20261231c"></script>
-<script src="assets/app.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231c" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231d"></script>
+<script src="/assets/gambar.js?v=20261231d"></script>
+<script src="assets/data.js?v=20261231d"></script>
+<script src="assets/muat.js?v=20261231d"></script>
+<script src="assets/kartu.js?v=20261231d"></script>
+<script src="assets/app.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231d" defer></script>
 </body>
 </html>
