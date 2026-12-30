@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indikator Strategis Kukar 2026 · PINTAR Kukar</title>
-<meta name="description" content="Dashboard interaktif indikator strategis Kabupaten Kutai Kartanegara Triwulan I & II 2026: demografi, ketenagakerjaan, PDRB, IPM, kemiskinan, dan pemerataan. Bersumber dari Booklet BPS Kabupaten Kutai Kartanegara.">
+<meta name="description" content="Dashboard interaktif indikator strategis Kabupaten Kutai Kartanegara Triwulan I–III 2026: demografi, ketenagakerjaan, PDRB, IPM, kemiskinan, dan pemerataan. Bersumber dari Booklet BPS Kabupaten Kutai Kartanegara.">
 <meta name="author" content="Disusun dari Booklet BPS Kabupaten Kutai Kartanegara">
-<meta name="theme-color" content="#ED7014">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -27,55 +26,14 @@
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
 
-<!-- PINTAR Kukar: bilah bersama + tema terang/gelap (dipasang sebelum gaya agar tidak berkedip) -->
-<script src="assets/pintar.js" data-situs="indikator"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/style.css">
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
+<script src="/assets/pintar.js?v=20261231" data-situs="indikator"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="assets/style.css?v=20261231">
 </head>
 <body>
-
-<!-- ============================ NAVBAR ============================ -->
-<header class="nav">
-  <div class="wrap nav__inner">
-    <a class="brand" href="#top">
-      <span class="brand__mark">KK</span>
-      <span class="brand__text">
-        <span class="brand__title">Indikator Strategis Kukar</span>
-        <span class="brand__sub">Booklet BPS 2026</span>
-      </span>
-    </a>
-
-    <nav class="nav__links" aria-label="Navigasi utama">
-      <a href="#ringkasan">Ringkasan</a>
-      <a href="#ekonomi">Ekonomi</a>
-      <a href="#kependudukan">Kependudukan</a>
-      <a href="#manusia">Pembangunan Manusia</a>
-      <a href="#kemiskinan">Kemiskinan</a>
-      <a href="#bandingkan">Bandingkan</a>
-      <a href="#rekomendasi">Rekomendasi</a>
-      <a href="#sumber">Sumber</a>
-    </nav>
-
-    <div class="nav__tools">
-      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Buka menu"></button>
-    </div>
-  </div>
-</header>
-
-<div class="drawer" id="drawer">
-  <a href="#ringkasan">Ringkasan</a>
-  <a href="#ekonomi">Ekonomi</a>
-  <a href="#kependudukan">Kependudukan</a>
-  <a href="#manusia">Pembangunan Manusia</a>
-  <a href="#kemiskinan">Kemiskinan</a>
-  <a href="#bandingkan">Bandingkan</a>
-  <a href="#rekomendasi">Rekomendasi</a>
-  <a href="#sumber">Sumber</a>
-</div>
 
 <div class="pratinjau" id="spandukPratinjau" hidden>
   <b>Pratinjau draf.</b> Yang tampil adalah draf dari Ruang Pegawai yang belum diterbitkan — hanya terlihat di peramban ini.
@@ -83,32 +41,24 @@
 
 <!-- ============================ HERO ============================ -->
 <section class="hero" id="top">
-  <div class="hero__deco"><span></span><span></span><span></span></div>
-  <div class="wrap hero__grid">
-
+  <div class="hero__in hero__grid">
     <div>
-      <span class="eyebrow"><b>BPS</b> Kabupaten Kutai Kartanegara</span>
+      <p class="kicker">BPS Kabupaten Kutai Kartanegara · Indikator Strategis</p>
       <h1 id="heroJudul">Potret <em>pembangunan daerah</em> Kutai Kartanegara dalam angka</h1>
-      <p class="lede" id="heroLede"></p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#ringkasan">
-          Lihat semua indikator
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a>
+      <p class="lede" id="heroLede">Ringkasan indikator strategis yang menggambarkan kondisi demografi, ketenagakerjaan, perekonomian, pembangunan manusia, serta pemerataan dan kemiskinan — disarikan dari Booklet Indikator Strategis Triwulan I dan II 2026, dimutakhirkan dengan rilis resmi BPS hingga Triwulan III 2026.</p>
+      <div class="hero__aksi">
+        <a class="btn" href="#ringkasan">Lihat semua indikator</a>
+        <a class="btn btn--garis" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a>
       </div>
     </div>
 
-    <aside class="hero__panel">
-      <h3>Periode data</h3>
-      <p class="period-note"><span class="js-periode-nama">Triwulan II 2026</span> &middot; <span class="js-periode-vol">Volume 2, 2026</span></p>
+    <aside class="hpanel" aria-label="Periode dan angka utama">
+      <p class="hpanel__j js-periode-nama">Periode data</p>
+      <p class="hpanel__k"><span class="js-periode-vol"></span></p>
       <p class="versi-pill" id="heroVersi" hidden title="Tanggal isi situs ini terakhir diterbitkan dari Ruang Pegawai PST"></p>
-
-      <div class="seg" data-seg="periode" style="margin-bottom:16px" role="group" aria-label="Pilih periode"></div>
-
+      <div class="seg" data-seg="periode" role="group" aria-label="Pilih periode"></div>
       <div class="mini-grid" id="heroMini"></div>
     </aside>
-
   </div>
 </section>
 
@@ -116,7 +66,6 @@
 <section class="block" id="ringkasan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Ringkasan</span>
       <h2>Data Indikator Strategis</h2>
       <p id="pengantar-ringkasan"></p>
     </div>
@@ -131,7 +80,7 @@
 
     <div class="chips reveal" id="chipKategori" role="group" aria-label="Saring kategori"></div>
 
-    <p style="font-size:13px;color:var(--text-mute);margin:0 0 18px">
+    <p class="kpi-ket">
       Menampilkan <strong id="kpiCount">0</strong> indikator. <span id="periodeCatatan"></span>
     </p>
 
@@ -140,8 +89,8 @@
       Tidak ada indikator yang cocok dengan pencarian atau filter tersebut.
     </div>
     <p class="alur-catatan">
-      Setiap kartu punya tautan <b>Minta data lengkap</b> — membuka Katalog Data PST dengan pencarian yang sudah terisi — dan
-      <b>Tanya PST</b> untuk menanyakannya ke asisten. Dari angka ke layanan, satu klik.
+      Di kaki tiap kartu: <b>Minta data</b> membuka Katalog Data PST dengan pencarian yang sudah terisi, <b>Artinya</b> membuka
+      glosarium, <b>Tanya</b> menanyakannya ke asisten PST, dan ikon panah mengunduh kartunya sebagai gambar.
     </p>
   </div>
 </section>
@@ -150,7 +99,6 @@
 <section class="block alt" id="ekonomi">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Bagian B</span>
       <h2>Pertumbuhan &amp; Ukuran Ekonomi</h2>
       <p id="pengantar-ekonomi"></p>
     </div>
@@ -179,7 +127,6 @@
 <section class="block" id="kependudukan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Bagian A</span>
       <h2>Potret Kependudukan</h2>
       <p id="pengantar-kependudukan"></p>
     </div>
@@ -203,7 +150,7 @@
             <span id="legendHi">Banyak</span>
           </div>
           <div class="region-detail" id="regionDetail"></div>
-          <p style="font-size:12px;color:var(--text-mute);margin:0;line-height:1.55" id="petaCatatan"></p>
+          <p class="peta-catatan" id="petaCatatan"></p>
         </div>
       </div>
     </div>
@@ -216,7 +163,7 @@
       </div>
 
       <div class="reveal">
-        <div class="stat-row" id="demografiStat" style="margin-bottom:16px"></div>
+        <div class="stat-row" id="demografiStat"></div>
         <div class="note-list" id="catatanKependudukan"></div>
       </div>
     </div>
@@ -227,7 +174,6 @@
 <section class="block alt" id="manusia">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Bagian C</span>
       <h2>Pembangunan Manusia &amp; Kesejahteraan</h2>
       <p id="pengantar-manusia"></p>
     </div>
@@ -242,11 +188,11 @@
       <div class="card reveal">
         <h3 class="card__title" id="ipmJudulKomponen"></h3>
         <p class="card__sub" id="ipmSubKomponen"></p>
-        <dl id="ipmKomponen" style="margin:0;display:grid;gap:10px"></dl>
+        <dl id="ipmKomponen"></dl>
       </div>
     </div>
 
-    <div class="note-list reveal" id="narManusia" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));display:grid;gap:12px"></div>
+    <div class="note-list note-list--baris reveal" id="narManusia"></div>
   </div>
 </section>
 
@@ -254,7 +200,6 @@
 <section class="block" id="kemiskinan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Bagian D</span>
       <h2>Profil Kemiskinan &amp; Pemerataan</h2>
       <p id="pengantar-kemiskinan"></p>
     </div>
@@ -275,11 +220,11 @@
 
     <div class="banner reveal" id="sorotanKemiskinan"></div>
 
-    <div class="note-list reveal" id="narPemerataan" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));display:grid;gap:12px"></div>
+    <div class="note-list note-list--baris reveal" id="narPemerataan"></div>
 
-    <div class="card reveal" style="margin-top:22px;border-left:4px solid var(--brand)">
+    <div class="card card--penutup reveal">
       <h3 class="card__title" id="penutupJudul"></h3>
-      <p style="margin:8px 0 0;color:var(--text-soft);font-size:14.5px;line-height:1.65" id="penutupIsi"></p>
+      <p id="penutupIsi"></p>
     </div>
   </div>
 </section>
@@ -288,7 +233,6 @@
 <section class="block alt" id="bandingkan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Bagian E</span>
       <h2>Bandingkan dengan Kabupaten/Kota Lain</h2>
       <p>Posisi Kutai Kartanegara di antara sepuluh kabupaten/kota Kalimantan Timur. Pilih indikatornya; batang oranye adalah Kukar, garis putus-putus angka Provinsi Kaltim.</p>
     </div>
@@ -302,10 +246,9 @@
 </section>
 
 <!-- ============================ REKOMENDASI ============================ -->
-<section class="block alt" id="rekomendasi">
+<section class="block" id="rekomendasi">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Rekomendasi</span>
       <h2>Rekomendasi Kebijakan</h2>
       <p id="pengantar-rekomendasi"></p>
     </div>
@@ -314,15 +257,14 @@
 </section>
 
 <!-- ============================ SUMBER ============================ -->
-<section class="block" id="sumber">
+<section class="block alt" id="sumber">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">Metodologi</span>
       <h2>Sumber Data &amp; Catatan</h2>
       <p id="pengantar-sumber"></p>
     </div>
 
-    <div class="table-wrap reveal">
+    <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Tabel sumber data">
       <table>
         <thead>
           <tr><th style="width:52px">No</th><th>Publikasi / Survei</th><th style="width:34%">Penerbit</th></tr>
@@ -331,19 +273,19 @@
       </table>
     </div>
 
-    <div class="split-3 reveal" style="margin-top:22px">
+    <div class="split-3 reveal">
       <div class="note">
         <h4>Apa itu data dan statistik?</h4>
         <p>Data merupakan informasi berupa angka tentang karakteristik suatu populasi. Statistik adalah informasi
         berupa angka tentang karakteristik suatu populasi hasil penyelenggaraan statistik.</p>
       </div>
-      <div class="note" style="border-left-color:var(--amber)">
+      <div class="note">
         <h4>Tiga jenis statistik</h4>
         <p><strong>Statistik dasar</strong> untuk keperluan luas dan lintas sektoral; <strong>statistik sektoral</strong>
         untuk kebutuhan instansi tertentu; <strong>statistik khusus</strong> untuk kebutuhan dunia usaha, pendidikan,
         sosial budaya, dan kepentingan lain di masyarakat.</p>
       </div>
-      <div class="note" style="border-left-color:var(--teal)">
+      <div class="note">
         <h4>Peran data dalam pembangunan</h4>
         <p>Perencanaan pembangunan didasarkan pada data dan informasi yang akurat dan dapat dipertanggungjawabkan
         (UU Nomor 25 Tahun 2004 tentang SPPN). Data berperan dalam penyusunan, penetapan, pelaksanaan,
@@ -351,12 +293,12 @@
       </div>
     </div>
 
-    <p style="margin-top:26px;font-size:13.5px;color:var(--text-mute);line-height:1.65" id="catatanSumber"></p>
+    <p class="catatan-sumber" id="catatanSumber"></p>
 
     <div class="alur reveal">
       <h3>Butuh angka yang lebih rinci dari yang tampil di sini?</h3>
       <p>Situs ini bagian dari <b>PINTAR Kukar</b> — Pusat Informasi &amp; Layanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara.
-        Angka di sini adalah ringkasan; data lengkapnya, tabel per kecamatan, dan konsultasi dengan pegawai BPS ada di gerbang layanan.</p>
+        Angka di sini adalah ringkasan; data lengkapnya, tabel per kecamatan, dan konsultasi dengan pegawai BPS ada di layanan PST.</p>
       <div class="alur__tombol">
         <a class="btn btn--primary" href="/katalog-data-bpskukar/" data-pintar="katalog">Buka Katalog Data</a>
         <a class="btn btn--ghost" href="/katalog-data-bpskukar/konsultasi.html" data-pintar="konsultasi">Konsultasi daring via Zoom</a>
@@ -367,57 +309,10 @@
 </section>
 
 <!-- ============================ FOOTER ============================ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div>
-        <a class="brand" href="#top" style="margin-bottom:14px">
-          <span class="brand__mark">KK</span>
-          <span class="brand__text">
-            <span class="brand__title">Indikator Strategis Kukar</span>
-            <span class="brand__sub">Booklet BPS 2026</span>
-          </span>
-        </a>
-        <p id="footerDeskripsi"></p>
-        <p style="font-weight:700;color:var(--brand-text)" id="footerSlogan"></p>
-      </div>
-
-      <div>
-        <h5>Bagian</h5>
-        <ul>
-          <li><a href="#ringkasan">Ringkasan indikator</a></li>
-          <li><a href="#ekonomi">Pertumbuhan &amp; ukuran ekonomi</a></li>
-          <li><a href="#kependudukan">Potret kependudukan</a></li>
-          <li><a href="#manusia">Pembangunan manusia</a></li>
-          <li><a href="#kemiskinan">Profil kemiskinan</a></li>
-          <li><a href="#bandingkan">Bandingkan kab/kota se-Kaltim</a></li>
-          <li><a href="#rekomendasi">Rekomendasi kebijakan</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h5>PINTAR Kukar</h5>
-        <ul>
-          <li><a href="/" data-pintar="pintu">Beranda PINTAR Kukar</a></li>
-          <li><a href="/katalog-data-bpskukar/" data-pintar="katalog">Katalog Data &amp; layanan PST</a></li>
-          <li><a href="/katalog-data-bpskukar/konsultasi.html" data-pintar="konsultasi">Konsultasi daring</a></li>
-          <li><a href="/katalog-data-bpskukar/sahabat.html" data-pintar="sahabat">Cek status tiket</a></li>
-          <li><a href="/katalog-data-bpskukar/admin.html" data-pintar="pegawai">Ruang pegawai</a></li>
-        </ul>
-        <h5 style="margin-top:18px">Sumber resmi</h5>
-        <ul>
-          <li><a href="https://kukarkab.bps.go.id" target="_blank" rel="noopener">BPS Kabupaten Kutai Kartanegara</a></li>
-          <li><a href="https://kaltim.bps.go.id" target="_blank" rel="noopener">BPS Provinsi Kalimantan Timur</a></li>
-          <li><a href="https://www.bps.go.id" target="_blank" rel="noopener">Badan Pusat Statistik</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer__bar">
-      <span>&copy; <span id="tahunFooter">2026</span> &middot; Data bersumber dari BPS Kabupaten Kutai Kartanegara</span>
-      <span id="infoVersi"></span>
-      <span>Data mencerdaskan bangsa</span>
-    </div>
+<footer class="kaki">
+  <div class="wrap kaki__catatan">
+    <p><b>Indikator Strategis Kukar</b> — <span id="footerDeskripsi"></span> <span id="footerSlogan"></span></p>
+    <p id="infoVersi"></p>
   </div>
 </footer>
 
@@ -425,14 +320,14 @@
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </button>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 <!-- Satu sumber kunci: konfigurasi Supabase dibaca dari situs katalog (satu domain).
      Bila berkas itu tidak ada (mis. dibuka lokal), situs tetap jalan memakai assets/data.js. -->
-<script src="/katalog-data-bpskukar/assets/config.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/muat.js"></script>
-<script src="assets/kartu.js"></script>
-<script src="assets/app.js"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231"></script>
+<script src="assets/data.js?v=20261231"></script>
+<script src="assets/muat.js?v=20261231"></script>
+<script src="assets/kartu.js?v=20261231"></script>
+<script src="assets/app.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231" defer></script>
 </body>
 </html>

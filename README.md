@@ -20,12 +20,12 @@ dan gerbang layanan **Katalog Data & PST** (https://pintar.datakukar.com/katalog
 | **Grafik interaktif** | 5 grafik Chart.js: PDRB triwulanan & tahunan (kombinasi batang + garis), tren IPM 2021–2025, komposisi generasi, indeks kemiskinan P0/P1/P2, dan garis kemiskinan. |
 | **Peta kartogram Kaltim** | 10 kabupaten/kota dengan pewarnaan choropleth. Bisa dialihkan antara jumlah penduduk dan angka kemiskinan; klik untuk melihat rincian. |
 | **Bandingkan kab/kota se-Kaltim** | Peringkat Kukar di antara 10 kabupaten/kota untuk IPM & komponennya, kemiskinan, penduduk (2025, BPS Kaltim); indikator lain tampil bila kolomnya diisi (Ruang Pegawai atau Web API). |
-| **Kartu angka siap bagikan** | Tombol *Bagikan kartu* di tiap indikator: PNG 1080×1080 berlogo PINTAR dengan deret & sumber (`assets/kartu.js`, Web Share di HP). |
-| **Dari angka ke layanan** | Setiap kartu indikator punya tautan *Minta data lengkap* (membuka Katalog Data PST dengan pencarian terisi), *Tanya PST* (membuka asisten PST di halaman ini juga, pertanyaannya langsung terjawab), *Apa ini?* (glosarium), dan *Bagikan kartu*. |
+| **Kartu angka siap bagikan** | Tombol panah di tiap kartu indikator: PNG 1080×1080 berlogo PINTAR dengan deret & sumber (`assets/kartu.js`, Web Share di HP). |
+| **Dari angka ke layanan** | Setiap kartu indikator punya tautan *Minta data* (membuka Katalog Data PST dengan pencarian terisi), *Artinya* (glosarium), *Tanya* (membuka asisten PST di halaman ini juga, pertanyaannya langsung terjawab), dan tombol unduh kartu. |
 | **Asisten PST di halaman ini** | Tombol *Tanya PST* di pojok kanan bawah. Mesinnya dimuat dari repositori katalog lewat `assets/asisten.js` (satu domain), sehingga jawabannya sama persis dengan di katalog. |
 | **Data kecamatan** | Bagian `kecamatan` di `assets/data.js` (20 kecamatan: penduduk, laki-laki, perempuan, luas, desa, kelurahan) dipakai asisten untuk *“penduduk Tenggarong berapa?”*; diisi pegawai di Ruang Pegawai → Indikator → Kecamatan dari Kukar Dalam Angka. |
 | **Isi dikelola pegawai** | Semua angka, grafik, narasi, dan teks dibaca dari tabel `indikator_konten` di Supabase dan disunting dari Ruang Pegawai situs katalog (tab **Indikator**), dengan riwayat versi. |
-| **Bilah PINTAR & mode gelap** | Bilah atas bersama tiga situs dengan menu tiga pintu (Beranda · Indikator Strategis · Katalog Data & Layanan PST) dan tombol tema terang/gelap yang sinkron (satu domain, satu simpanan `kukar-theme`). |
+| **Bilah PINTAR & mode gelap** | Bilah, tema, dan kaki halaman bersama keempat situs (`/assets/pintar.js` & `/assets/pintar.css` di repositori beranda) dengan tombol tema terang/gelap yang sinkron (satu domain, satu simpanan `kukar-theme`). |
 | **Animasi & responsif** | Count-up, muncul saat digulir (nonaktif bila *reduced motion*), tata letak desktop–ponsel. |
 
 ## Struktur berkas
@@ -34,8 +34,7 @@ dan gerbang layanan **Katalog Data & PST** (https://pintar.datakukar.com/katalog
 indikator-strategis-bpskukar/
 ├── index.html          # Struktur halaman (isi teks/angka diisi oleh app.js)
 ├── assets/
-│   ├── pintar.js       # Bilah PINTAR Kukar + tema — berkas IDENTIK di tiga repositori
-│   ├── style.css       # Seluruh gaya + tema terang/gelap
+│   ├── style.css       # Gaya komponen dashboard; tema dasarnya dari /assets/pintar.css (repositori beranda)
 │   ├── data.js         # Isi awal (benih) & cadangan — setelah terbit di server, bukan lagi sumber utama
 │   ├── muat.js         # Pemuat isi: server → salinan terakhir → data.js
 │   ├── kartu.js        # Kartu angka siap bagikan (canvas → PNG), dipakai juga beranda PINTAR
