@@ -1101,7 +1101,7 @@ const DATA = {
     },
     "peta": {
       "judul": "Peta Sebaran Kabupaten/Kota di Kalimantan Timur, 2025",
-      "sub": "Posisi kotak mendekati letak sebenarnya. Klik kotaknya untuk melihat rincian.",
+      "sub": "Kutai Kartanegara ditandai garis tepi tebal. Klik wilayahnya untuk melihat rincian.",
       "catatan": "Kutai Kartanegara termasuk **5 besar** wilayah dengan angka kemiskinan tertinggi di Kalimantan Timur."
     },
     "generasi": {
@@ -1157,8 +1157,8 @@ const DATA = {
     }
   },
   "meta": {
-    "terbit": "2026-12-31T03:00:00+08:00",
-    "versi_berkas": "tw3-2026c",
+    "terbit": "2026-12-31T03:30:00+08:00",
+    "versi_berkas": "tw3-2026d",
     "catatan": "Pemutakhiran Triwulan III 2026 dari rilis resmi BPS (IPM 2026, TPT/TPAK Agustus 2026, PDRB TW II-2026)."
   }
 };

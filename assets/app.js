@@ -115,7 +115,7 @@
       isi('heroMini', mini.map((it) => `
         <a class="papan__i" href="#${BAGIAN[it.kat] || 'ringkasan'}">
           <span class="papan__l">${esc(it.label)}</span>
-          <span class="papan__n">${fmt(angka(it.value), angka(it.dec))}${it.unit === '%' ? '<small>%</small>' : ''}</span>
+          <span class="papan__nm"><span class="papan__n">${fmt(angka(it.value), angka(it.dec))}${it.unit === '%' ? '<small>%</small>' : ''}</span>${grafikMini(it.id)}</span>
           <span class="papan__k">${esc(it.abbr)}</span>
         </a>`).join(''));
     }
@@ -172,11 +172,13 @@
             <div class="kpi__abbr">${esc(it.abbr)}</div>
           </div>
         </div>
+        <div class="kpi__angka">
         <div class="kpi__value">
           <span class="js-count" data-value="${angka(it.value)}" data-dec="${angka(it.dec)}">0</span>${
             it.unit ? `<span class="kpi__unit">${esc(it.unit)}</span>` : ''
           }
         </div>
+        ${grafikMini(it.id)}</div>
         <p class="kpi__note">${md(it.note)}</p>
         ${it.tag ? `<span class="kpi__tag ${it.tagType === 'good' || it.tagType === 'warn' ? it.tagType : ''}">${esc(it.tag)}</span>` : ''}
         <div class="kpi__aksi">
@@ -198,6 +200,45 @@
     const km = D.kemiskinan || {}, pt = D.pdrbTahun || {}, ipm = D.ipm || {};
     const m = { p0: [km.label, km.p0], ipm: [ipm.label, ipm.nilai], lpe: [pt.label, pt.lpe], 'pdrb-adhb': [pt.label, pt.adhb], 'pdrb-adhk': [pt.label, pt.adhk] }[id];
     return m && m[0] && m[1] ? { label: m[0], nilai: m[1] } : null;
+  }
+  /* grafik kecil di samping angka: tren bila ada deretnya, kalau tidak urutan antarkabupaten/kota */
+  function grafikMini(id) {
+    const G = window.GAMBAR; if (!G) return '';
+    const s = ['ipm', 'lpe', 'p0'].includes(id) ? seriUntuk(id) : null;
+    let g = '', k = '';
+    if (s) {
+      const th = `${s.label[0]}–${s.label[s.label.length - 1]}`.replace(/\*/g, '');
+      g = G.tren(s.nilai, `Tren ${th}`); k = th;
+    } else {
+      const m = BANDING.find((x) => x.k === id && ['penduduk', 'tpt', 'uhh', 'hls', 'rls'].includes(x.k)); if (!m) return '';
+      const b = (D.wilayah || []).map((r) => ({ home: !!r.home, v: nilaiBanding(m, r) })).filter((r) => r.v != null).sort((a, c) => c.v - a.v);
+      const u = b.findIndex((r) => r.home) + 1; if (!u) return '';
+      g = G.urutan(b, `Urutan ke-${u} terbesar dari ${b.length} kabupaten/kota di Kalimantan Timur`); k = `ke-${u} dari ${b.length}`;
+    }
+    return g ? `<figure class="mini">${g}<figcaption>${k}</figcaption></figure>` : '';
+  }
+
+  /* posisi Kukar di kepala halaman: satu garis tiap indikator, satu titik tiap kabupaten/kota */
+  function renderPosisi() {
+    const el = $('#posisi'); if (!el) return;
+    const baris = ['ipm', 'miskin', 'tpt', 'uhh', 'rls'].map((k) => bandingTersedia().find((m) => m.k === k)).filter(Boolean).map((m) => {
+      const v = D.wilayah.map((r) => ({ nama: r.nama, home: !!r.home, v: nilaiBanding(m, r) })).filter((r) => r.v != null);
+      const lo = Math.min(...v.map((r) => r.v)), hi = Math.max(...v.map((r) => r.v));
+      const x = (n) => { const p = (n - lo) / ((hi - lo) || 1) * 100; return (m.arah === 'rendah' ? 100 - p : p).toFixed(1); };
+      const urut = v.slice().sort((a, b) => m.arah === 'rendah' ? a.v - b.v : b.v - a.v), k = urut.find((r) => r.home); if (!k) return '';
+      const ke = urut.indexOf(k) + 1, nilai = `${fmt(k.v, m.dec)}${m.unit === '%' ? '%' : ''}`;
+      return `<button type="button" class="posisi__b" data-k="${m.k}" aria-label="${esc(m.label)}: ${nilai}, peringkat ${ke} dari ${v.length}. Bandingkan">
+        <span class="posisi__l">${esc(m.label.replace(/^Persentase p/, 'P').replace(/ terbuka|\s\(.*\)$/g, ''))}<b>${nilai}</b></span>
+        <span class="posisi__r">${v.filter((r) => !r.home).map((r) => `<i style="left:${x(r.v)}%" title="${esc(r.nama)}: ${fmt(r.v, m.dec)}"></i>`).join('')}<i class="is-kukar" style="left:${x(k.v)}%"></i></span>
+        <span class="posisi__u">${ke}<small>/${v.length}</small></span></button>`;
+    }).join('');
+    el.innerHTML = baris ? `<div class="posisi__j"><b>Posisi Kukar di Kalimantan Timur</b><span>Peringkat</span></div>${baris}
+      <p class="hero__ket"><i class="titik is-kukar"></i>Kukar <i class="titik"></i>kabupaten/kota lain. Makin ke kanan makin baik.</p>` : '';
+    el.onclick = (e) => {
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      state.banding = b.dataset.k; renderBanding(); buildBandingChart();
+      $('#bandingkan').scrollIntoView({ behavior: 'smooth' });
+    };
   }
   function opsiKartu(it) {
     return { label: it.label, value: it.value, dec: it.dec, unit: it.unit, abbr: it.abbr, note: it.note, accent: warna(it.accent, '#ED7014'), tag: it.tag,
@@ -290,7 +331,7 @@
     $$('.reveal', root).forEach((el) => io.observe(el));
   }
 
-  /* ---------------- Kartogram Kalimantan Timur ---------------- */
+  /* ---------------- Peta Kalimantan Timur ---------------- */
 
   const SCALE = {
     penduduk: ['#E3EEFB', '#C0D9F5', '#93BCEB', '#6CA2E0', '#1D5FAD'],
@@ -312,23 +353,25 @@
     const el = $('#cartogram');
     if (!el || !D.wilayah) return;
 
-    el.innerHTML = D.wilayah.map((w) => {
-      const isPend = state.mapMetric === 'penduduk';
+    const G = window.GAMBAR; if (!G) return;
+    /* letak tulisan: di dalam wilayah, atau di laut dengan garis penunjuk untuk wilayah sempit */
+    const TULIS = { 6405: [552, 96], 6404: [540, 236], 6411: [128, 236], 6402: [306, 472], 6403: [452, 412], 6401: [350, 660],
+      6474: [628, 346, 566, 386], 6472: [628, 418, 532, 476], 6471: [586, 588, 486, 582], 6409: [586, 660, 446, 606] };
+    const isPend = state.mapMetric === 'penduduk';
+    el.innerHTML = `<svg viewBox="0 0 ${G.KALTIM.w} ${G.KALTIM.h}" role="group" aria-label="Peta kabupaten/kota di Kalimantan Timur">` + G.KALTIM.d.slice().sort((a, b) => (b[0] === '6403') - (a[0] === '6403')).map(([kode, d]) => {
+      const w = D.wilayah.find((x) => String(x.bps) === kode || (!x.bps && x.home && kode === '6403')); if (!w) return '';
       const val  = isPend ? fmt(totalPenduduk(w), 2) : fmt(angka(w.miskin), 2);
-      const unit = isPend ? 'ribu jiwa' : '% miskin';
-      const bg   = colorFor(w);
-      const gelap = ['#1D5FAD', '#B5470A'].indexOf(bg) !== -1;   /* sel tergelap tiap skala → teks putih */
+      const unit = isPend ? 'ribu' : '%';
+      const bg   = colorFor(w), t = TULIS[kode], luar = t.length > 2;
+      const gelap = !luar && ['#1D5FAD', '#B5470A'].indexOf(bg) !== -1;   /* warna tertua tiap skala: tulisan putih */
       return `
-        <button type="button"
-                class="region${w.home ? ' is-home' : ''}${w.nama === state.mapFocus ? ' is-focus' : ''}"
-                style="grid-row:${parseInt(w.row, 10) || 1};grid-column:${parseInt(w.col, 10) || 1};background:${bg};color:${gelap ? '#FFFFFF' : '#15243A'}"
-                data-nama="${esc(w.nama)}"
-                aria-label="${esc(w.nama)}: ${val} ${unit}">
-          <span class="region__name">${esc(w.nama)}</span>
-          <span class="region__val">${val}</span>
-          <span class="region__unit">${unit}</span>
-        </button>`;
-    }).join('');
+        <g class="region${w.home ? ' is-home' : ''}${w.nama === state.mapFocus ? ' is-focus' : ''}" role="button" tabindex="0" data-nama="${esc(w.nama)}"
+           aria-label="${esc(w.nama)}: ${val} ${isPend ? 'ribu jiwa' : 'persen penduduk miskin'}">
+          <path d="${d}" fill="${bg}"/>
+          ${luar ? `<path class="region__alas" d="M${t[2]} ${t[3]}L${t[0] - 8} ${t[1] + 2}"/><path class="region__tunjuk" d="M${t[2]} ${t[3]}L${t[0] - 8} ${t[1] + 2}"/><circle class="region__titik" cx="${t[2]}" cy="${t[3]}" r="3.5"/>` : ''}
+          <text x="${t[0]}" y="${t[1]}" class="${luar ? 'is-luar' : gelap ? 'is-terang' : 'is-gelap'}"><tspan class="region__name">${esc(w.nama)}</tspan><tspan class="region__val" x="${t[0]}" dy="25">${val}<tspan class="region__unit"> ${unit}</tspan></tspan></text>
+        </g>`;
+    }).join('') + `<path class="region__tepi${isPend ? '' : ' is-biru'}" d="${G.KALTIM.d.find((x) => x[0] === '6403')[1]}"/></svg>`;   /* tepi Kukar digambar paling atas */
 
     $$('.region', el).forEach((btn) => {
       /* cukup memindah penanda: menggambar ulang peta di sini membuat kotak di bawah kursor
@@ -340,6 +383,7 @@
         renderRegionDetail();
       };
       btn.addEventListener('click', pick);
+      btn.addEventListener('focus', pick);
       btn.addEventListener('mouseenter', pick);
     });
 
@@ -911,6 +955,7 @@
   function gambar() {
     renderTeks();
     renderSorotan();
+    renderPosisi();
     renderKategori();
     renderKPI();
     renderNarasi();
