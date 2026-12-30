@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATA — Indikator Strategis Kabupaten Kutai Kartanegara 2026
-   Versi berkas: Triwulan III 2026 (meta.terbit 2026-12-31T00:00:00+08:00).
+   Versi berkas: Triwulan III 2026 (meta.terbit 2026-12-31T03:00:00+08:00).
    Perbaikan 31 Des 2026: kenaikan komponen IPM 2026 dibanding 2025 (sebelumnya tertulis 0,00)
    disamakan dengan Tabel 4 BRS No. 74/11/64/Th. XXIX; label "Volume 3" dihapus karena
    pemutakhiran ini disusun dari rilis BPS, bukan dari booklet.
@@ -41,7 +41,7 @@ const DATA = {
       "nama": "Triwulan III 2026",
       "volume": "Rilis resmi BPS",
       "terbit": "November 2026",
-      "catatan": "Pemutakhiran Triwulan III disusun dari rilis resmi BPS: IPM 2026 beserta komponennya, TPT/TPAK Agustus 2026, dan PDRB triwulan II-2026. Kemiskinan, Gini, IKG, dan penduduk masih angka Triwulan II (rilis 2026-nya belum terbit)."
+      "catatan": "Pemutakhiran Triwulan III disusun dari rilis resmi BPS: IPM 2026 beserta komponennya, TPT/TPAK Agustus 2026, dan PDRB triwulan II-2026. Kemiskinan, Gini, IKG, dan penduduk masih memakai angka 2025."
     }
   },
   "indikator": [
@@ -83,7 +83,7 @@ const DATA = {
       "kat": "ketenagakerjaan",
       "icon": "🧑‍🏭",
       "accent": "#2C8F8B",
-      "note": "Lebih dari separuh penduduk usia kerja aktif di pasar kerja — produktivitas cukup baik.",
+      "note": "Lebih dari separuh penduduk usia kerja sedang bekerja atau mencari kerja.",
       "tag": "Cukup baik",
       "tagType": "good"
     },
@@ -97,7 +97,7 @@ const DATA = {
       "kat": "ketenagakerjaan",
       "icon": "🔍",
       "accent": "#D9534F",
-      "note": "Relatif rendah dan terkendali — sekitar 5 dari 100 angkatan kerja belum terserap; naik 0,21 poin dari Agustus 2025, di bawah Kaltim (5,23%).",
+      "note": "Sekitar 5 dari 100 angkatan kerja belum mendapat pekerjaan. Naik 0,21 poin dari Agustus 2025, masih di bawah Kaltim (5,23%).",
       "tag": "Rendah & terkendali",
       "tagType": "good"
     },
@@ -111,7 +111,7 @@ const DATA = {
       "kat": "ekonomi",
       "icon": "🏭",
       "accent": "#ED7014",
-      "note": "Skala ekonomi daerah yang besar, disokong sektor unggulan seperti pertambangan/energi.",
+      "note": "Nilai seluruh barang dan jasa yang dihasilkan, dihitung dengan harga tahun berjalan. Sebagian besar dari pertambangan.",
       "tag": "Nominal",
       "tagType": ""
     },
@@ -125,7 +125,7 @@ const DATA = {
       "kat": "ekonomi",
       "icon": "⚙️",
       "accent": "#6C63A6",
-      "note": "Nilai riil ekonomi tanpa pengaruh inflasi — kapasitas produksi riil daerah yang kokoh.",
+      "note": "Nilai PDRB dengan harga tahun dasar 2010, sehingga tidak terpengaruh kenaikan harga.",
       "tag": "Riil",
       "tagType": ""
     },
@@ -139,7 +139,7 @@ const DATA = {
       "kat": "ekonomi",
       "icon": "📊",
       "accent": "#4B9E5F",
-      "note": "Tumbuh positif namun melambat dari 5,61% (2024); perlu diversifikasi di luar sektor ekstraktif.",
+      "note": "Masih tumbuh, tetapi lebih lambat dari 5,61% pada 2024.",
       "tag": "Melambat",
       "tagType": "warn"
     },
@@ -153,7 +153,7 @@ const DATA = {
       "kat": "ekonomi",
       "icon": "💰",
       "accent": "#F5B32B",
-      "note": "Rata-rata output ekonomi per penduduk sangat tinggi secara makro.",
+      "note": "PDRB dibagi jumlah penduduk. Angka ini tidak sama dengan pendapatan per orang.",
       "tag": "Tinggi",
       "tagType": "good"
     },
@@ -167,7 +167,7 @@ const DATA = {
       "kat": "manusia",
       "icon": "❤️",
       "accent": "#D9534F",
-      "note": "Bayi yang lahir 2026 diperkirakan hidup hingga 74,87 tahun — derajat kesehatan masyarakat sudah sangat baik.",
+      "note": "Bayi yang lahir pada 2026 diperkirakan hidup sampai 74,87 tahun.",
       "tag": "+0,22 tahun",
       "tagType": "good"
     },
@@ -181,7 +181,7 @@ const DATA = {
       "kat": "manusia",
       "icon": "🏫",
       "accent": "#2C8F8B",
-      "note": "Anak usia sekolah diperkirakan menempuh pendidikan hingga jenjang Diploma I–II / semester awal perguruan tinggi.",
+      "note": "Anak usia 7 tahun diperkirakan bersekolah hampir 14 tahun, setara Diploma I–II.",
       "tag": "+0,13 tahun",
       "tagType": "good"
     },
@@ -209,7 +209,7 @@ const DATA = {
       "kat": "manusia",
       "icon": "🛒",
       "accent": "#4B9E5F",
-      "note": "Pengeluaran riil ±Rp13,85 juta per orang per tahun — cermin daya beli masyarakat.",
+      "note": "Sekitar Rp13,85 juta per orang per tahun, sudah disesuaikan dengan daya beli.",
       "tag": "+Rp484 ribu",
       "tagType": "good"
     },
@@ -237,7 +237,7 @@ const DATA = {
       "kat": "pemerataan",
       "icon": "⚖️",
       "accent": "#2C8F8B",
-      "note": "Di bawah 0,33 — ketimpangan pendapatan antarpenduduk tergolong rendah.",
+      "note": "Ketimpangan pengeluaran antarpenduduk tergolong rendah.",
       "tag": "Ketimpangan rendah",
       "tagType": "good"
     },
@@ -251,7 +251,7 @@ const DATA = {
       "kat": "pemerataan",
       "icon": "♀♂",
       "accent": "#6C63A6",
-      "note": "Nilai relatif rendah (mendekati 0): ketimpangan gender semakin menipis.",
+      "note": "Nilai 0 berarti setara. Makin kecil angkanya, makin kecil ketimpangan perempuan dan laki-laki.",
       "tag": "Menipis",
       "tagType": "good"
     },
@@ -265,7 +265,7 @@ const DATA = {
       "kat": "pemerataan",
       "icon": "🏚️",
       "accent": "#D9534F",
-      "note": "6 sampai 7 dari 100 penduduk masih mengalami kemiskinan pada tahun 2025.",
+      "note": "Pada 2025, 6 sampai 7 dari 100 penduduk tergolong miskin.",
       "tag": "Turun dari 7,28%",
       "tagType": "good",
       "hanya": "tw2"
@@ -280,7 +280,7 @@ const DATA = {
       "kat": "pemerataan",
       "icon": "⚠️",
       "accent": "#F5B32B",
-      "note": "Kelompok yang berisiko jatuh ke bawah garis kemiskinan bila terjadi guncangan ekonomi.",
+      "note": "Penduduk yang tidak miskin, tetapi mudah jatuh miskin bila ekonomi memburuk.",
       "tag": "Perlu perlindungan sosial",
       "tagType": "warn",
       "hanya": "tw2"
@@ -376,7 +376,7 @@ const DATA = {
   },
   "ipm": {
     "judul": "Perkembangan IPM 2022–2026",
-    "sub": "Peningkatan tahun 2026 didorong oleh naiknya seluruh indikator penyusun.",
+    "sub": "Pada 2026, keempat komponennya naik.",
     "judulKomponen": "Indikator Penyusun IPM",
     "subKomponen": "Perubahan dibanding tahun 2025",
     "label": [
@@ -950,52 +950,52 @@ const DATA = {
   "narasi": {
     "ekonomi": [
       [
-        "PDRB Harga Berlaku — Rp210.653,44 miliar",
-        "Menunjukkan nilai total produk dan jasa yang dihasilkan secara nominal sangat besar, mencerminkan besarnya skala **ekonomi daerah Kukar yang disokong oleh sektor-sektor unggulan** (seperti pertambangan/energi)."
+        "PDRB Harga Berlaku: Rp210.653,44 miliar",
+        "Nilai seluruh barang dan jasa yang dihasilkan di Kukar pada 2025, dihitung dengan harga tahun itu. Sebagian besar berasal dari **pertambangan dan energi**."
       ],
       [
-        "PDRB Harga Konstan — Rp147.909,34 miliar",
-        "Nilai riil ekonomi Kukar (tanpa pengaruh inflasi) menunjukkan kapasitas produksi riil daerah yang **kokoh**."
+        "PDRB Harga Konstan: Rp147.909,34 miliar",
+        "Dihitung dengan harga tahun dasar 2010, jadi kenaikannya **bukan karena harga naik**. Angka inilah yang dipakai menghitung pertumbuhan ekonomi."
       ],
       [
-        "Laju Pertumbuhan Ekonomi — 3,43%",
-        "Ekonomi Kukar mengalami **pertumbuhan positif secara tahunan**. Meskipun tumbuh positif, lajunya berada di tingkat yang moderat, menandakan diperlukannya diversifikasi ekonomi agar tidak hanya bergantung pada sektor ekstraktif."
+        "Laju Pertumbuhan Ekonomi: 3,43%",
+        "Ekonomi Kukar pada 2025 **tumbuh lebih lambat** dari 2024 (5,61%). Booklet menyarankan pengembangan sektor lain di luar pertambangan."
       ],
       [
-        "PDRB Per Kapita — Rp249,11 juta",
-        "Rata-rata output ekonomi per penduduk sangat tinggi, mengindikasikan bahwa Kukar adalah daerah **berpendapatan/produksi tinggi per kapita secara makro**."
+        "PDRB Per Kapita: Rp249,11 juta",
+        "PDRB dibagi jumlah penduduk. Angkanya tinggi karena produksi tambang, dan **tidak sama dengan pendapatan** yang diterima tiap orang."
       ]
     ],
     "manusia": [
       [
-        "Umur Harapan Hidup — 74,87 tahun",
-        "Bayi yang lahir pada 2026 diperkirakan dapat hidup hingga 74,87 tahun (+0,22 tahun dibanding 2025) — cermin derajat kesehatan masyarakat: akses layanan medis, sanitasi, dan gizi."
+        "Umur Harapan Hidup: 74,87 tahun",
+        "Bayi yang lahir pada 2026 diperkirakan hidup sampai 74,87 tahun, naik 0,22 tahun dari 2025. Angka ini dipengaruhi layanan kesehatan, sanitasi, dan gizi."
       ],
       [
-        "Harapan Lama Sekolah — 13,98 tahun",
-        "Anak usia 7 tahun pada 2026 diharapkan dapat menempuh pendidikan selama 13,98 tahun — setara jenjang Diploma I–II / semester awal perguruan tinggi (+0,13 tahun dibanding 2025)."
+        "Harapan Lama Sekolah: 13,98 tahun",
+        "Anak usia 7 tahun pada 2026 diperkirakan bersekolah 13,98 tahun, setara Diploma I–II. Naik 0,13 tahun dari 2025."
       ],
       [
-        "Rata-Rata Lama Sekolah — 9,51 tahun",
-        "Penduduk usia 25 tahun ke atas rata-rata bersekolah 9,51 tahun — setara tamat SMP/sederajat (kelas 9) (+0,23 tahun). Selisih 4,47 tahun dengan HLS menunjukkan generasi muda bersekolah lebih lama daripada generasi sebelumnya."
+        "Rata-Rata Lama Sekolah: 9,51 tahun",
+        "Penduduk usia 25 tahun ke atas rata-rata bersekolah 9,51 tahun, setara tamat SMP. Naik 0,23 tahun dari 2025. Anak sekarang diperkirakan bersekolah 4,47 tahun lebih lama."
       ],
       [
-        "Pengeluaran Per Kapita — Rp13.849 ribu",
-        "Pengeluaran riil per kapita yang disesuaikan mencapai sekitar Rp13,85 juta per tahun (+Rp484 ribu dibanding 2025) — **menggambarkan daya beli dan standar hidup** masyarakat."
+        "Pengeluaran Per Kapita: Rp13.849 ribu",
+        "Sekitar Rp13,85 juta per orang per tahun, naik Rp484 ribu dari 2025. Angka ini sudah **disesuaikan dengan daya beli** supaya bisa dibandingkan antardaerah."
       ],
       [
-        "IPM — 78,13",
-        "Skor IPM tergolong kategori Tinggi (70–80), naik 0,88 poin dari 77,25 pada 2025. Seluruh komponen penyusunnya meningkat, menandakan **pembangunan manusia di Kukar berjalan merata** di bidang kesehatan, pendidikan, dan daya beli. Pertumbuhan IPM Kukar 1,14% termasuk tiga tertinggi di Kaltim, setelah Mahakam Ulu (1,23%) dan Kutai Timur (1,18%)."
+        "IPM: 78,13",
+        "Termasuk kategori **Tinggi** (70–80), naik 0,88 poin dari 77,25 pada 2025. Keempat komponennya naik. Pertumbuhan IPM Kukar 1,14% termasuk tiga tertinggi di Kaltim, setelah Mahakam Ulu (1,23%) dan Kutai Timur (1,18%)."
       ]
     ],
     "pemerataan": [
       [
-        "Koefisien Gini — 0,285",
-        "Angka di bawah 0,33 menunjukkan bahwa ketimpangan pendapatan antarpenduduk di Kukar **tergolong rendah**. Hasil pertumbuhan ekonomi relatif terdistribusi dengan baik di masyarakat."
+        "Koefisien Gini: 0,285",
+        "Ketimpangan pengeluaran antarpenduduk di Kukar **tergolong rendah**. Nilai 0 berarti merata, nilai 1 berarti sangat timpang."
       ],
       [
-        "Indeks Ketimpangan Gender — 0,349",
-        "Nilai IKG yang relatif rendah (mendekati 0) mengindikasikan bahwa ketimpangan antara laki-laki dan perempuan dalam hal kesehatan reproduksi, pemberdayaan, dan pasar kerja **semakin menipis**."
+        "Indeks Ketimpangan Gender: 0,349",
+        "Mengukur ketimpangan perempuan dan laki-laki dalam **kesehatan reproduksi, pemberdayaan, dan pasar kerja**. Nilai 0 berarti setara."
       ]
     ]
   },
@@ -1009,15 +1009,15 @@ const DATA = {
       "BPS Kabupaten Kutai Kartanegara"
     ],
     [
-      "Berita Resmi Statistik No. 74/11/64/Th. XXIX — Indeks Pembangunan Manusia Provinsi Kalimantan Timur Tahun 2026 (5 November 2026)",
+      "Berita Resmi Statistik No. 74/11/64/Th. XXIX: Indeks Pembangunan Manusia Provinsi Kalimantan Timur Tahun 2026 (5 November 2026)",
       "BPS Provinsi Kalimantan Timur"
     ],
     [
-      "Berita Resmi Statistik No. 73/11/64/Th. XXIX — Keadaan Ketenagakerjaan Kalimantan Timur Agustus 2026 (5 November 2026)",
+      "Berita Resmi Statistik No. 73/11/64/Th. XXIX: Keadaan Ketenagakerjaan Kalimantan Timur Agustus 2026 (5 November 2026)",
       "BPS Provinsi Kalimantan Timur"
     ],
     [
-      "Tabel statistik [Seri 2010] Triwulanan — PDRB dan laju pertumbuhan menurut kabupaten/kota, Triwulan II-2026 (diperbarui 7 September 2026)",
+      "Tabel statistik [Seri 2010] Triwulanan, PDRB dan laju pertumbuhan menurut kabupaten/kota, Triwulan II-2026 (diperbarui 7 September 2026)",
       "BPS Provinsi Kalimantan Timur"
     ],
     [
@@ -1043,19 +1043,19 @@ const DATA = {
         "judul": "Pertumbuhan Ekonomi Triwulan II-2026 (y-on-y)",
         "nilai": "2,04%",
         "gaya": "",
-        "ket": "Tumbuh 2,04% dibanding TW II-2025, dan tumbuh 1,94% dibanding TW I-2026 (q-to-q)."
+        "ket": "Dibanding TW II-2025. Terhadap TW I-2026 (q-to-q) tumbuh 1,94%."
       },
       {
         "judul": "Pertumbuhan kumulatif Semester I-2026 (c-to-c)",
         "nilai": "2,12%",
         "gaya": "",
-        "ket": "PDRB Januari–Juni 2026 dibanding periode yang sama 2025 — tetap tumbuh positif, meski di bawah laju 3,43% sepanjang 2025."
+        "ket": "PDRB Januari–Juni 2026 dibanding periode yang sama 2025. Sepanjang 2025 ekonomi tumbuh 3,43%."
       },
       {
         "judul": "Kontribusi terhadap PDRB Kaltim",
         "nilai": "23,81%",
         "gaya": "",
-        "ket": "PDRB ADHB Kukar TW II-2026 Rp58.735,63 miliar dari Rp246.684,12 miliar jumlah 10 kabupaten/kota — terbesar di Kalimantan Timur."
+        "ket": "PDRB ADHB Kukar TW II-2026 Rp58.735,63 miliar dari Rp246.684,12 miliar jumlah 10 kabupaten/kota. Terbesar di Kalimantan Timur."
       }
     ],
     "kemiskinan": [
@@ -1063,26 +1063,26 @@ const DATA = {
         "judul": "Penduduk miskin 2025",
         "nilai": "6–7 dari 100",
         "gaya": "amber",
-        "ket": "Sekitar 6 sampai 7 dari 100 penduduk masih mengalami kemiskinan pada tahun 2025."
+        "ket": "Pada 2025, sekitar 6 sampai 7 dari 100 penduduk tergolong miskin."
       },
       {
         "judul": "Garis kemiskinan 2025",
         "nilai": "Rp705.397",
         "gaya": "",
-        "ket": "Naik Rp22.907 dibanding 2024. Penduduk berkategori miskin bila pengeluaran per kapita per bulan di bawah angka ini."
+        "ket": "Naik Rp22.907 dibanding 2024. Penduduk tergolong miskin bila pengeluarannya per bulan di bawah angka ini."
       },
       {
         "judul": "Penduduk rentan miskin",
         "nilai": "18,29%",
         "gaya": "amber",
-        "ket": "Kelompok yang berisiko jatuh ke bawah garis kemiskinan bila terjadi inflasi atau gejolak ekonomi."
+        "ket": "Penduduk yang tidak miskin, tetapi mudah jatuh miskin bila harga naik atau ekonomi memburuk."
       }
     ]
   },
   "teks": {
     "hero": {
       "judul": "Potret **pembangunan daerah** Kutai Kartanegara dalam angka",
-      "lede": "Ringkasan indikator strategis yang menggambarkan kondisi demografi, ketenagakerjaan, perekonomian, pembangunan manusia, serta pemerataan dan kemiskinan — disarikan dari Booklet Indikator Strategis Triwulan I dan II 2026, dimutakhirkan dengan rilis resmi BPS hingga Triwulan III 2026.",
+      "lede": "Angka kependudukan, ketenagakerjaan, ekonomi, pembangunan manusia, dan kemiskinan Kutai Kartanegara. Diambil dari Booklet Indikator Strategis Triwulan I dan II 2026 dan rilis resmi BPS sampai Triwulan III 2026.",
       "mini": [
         "penduduk",
         "lpe",
@@ -1091,32 +1091,32 @@ const DATA = {
       ]
     },
     "pengantar": {
-      "ringkasan": "Indikator strategis digunakan untuk mengukur **capaian pembangunan daerah** di berbagai bidang, meliputi demografi, ekonomi, kesejahteraan masyarakat, dan kesetaraan gender. Cari indikator, saring berdasarkan kategori, atau bandingkan antarperiode.",
-      "ekonomi": "Produk Domestik Regional Bruto (PDRB) adalah nilai keseluruhan semua barang dan jasa yang diproduksi pada suatu wilayah dalam jangka waktu tertentu — atas dasar harga berlaku (nominal) dan atas dasar harga konstan (riil).",
-      "kependudukan": "Kutai Kartanegara menduduki **peringkat kedua** sebagai kabupaten/kota dengan jumlah penduduk tertinggi di Kalimantan Timur, dengan struktur usia yang didominasi kelompok produktif.",
-      "manusia": "Indeks Pembangunan Manusia Kutai Kartanegara tahun 2026 mencapai **78,13** — kategori Tinggi, dan meningkat konsisten sejak 2022.",
-      "kemiskinan": "Persentase penduduk miskin turun konsisten menjadi **6,72%** pada 2025, namun indeks kedalaman (P1) dan keparahan (P2) justru naik — sinyal bahwa penduduk yang masih miskin berada semakin jauh di bawah garis kemiskinan.",
-      "rekomendasi": "Lima arah kebijakan yang dirumuskan dalam Booklet Indikator Strategis Triwulan II 2026. Klik untuk membuka rinciannya.",
-      "sumber": "Angka pada halaman ini disalin apa adanya dari Booklet Indikator Strategis Kabupaten Kutai Kartanegara terbitan BPS Kabupaten Kutai Kartanegara; pemutakhiran Triwulan III 2026 berasal dari Berita Resmi Statistik dan tabel BPS Provinsi Kalimantan Timur. Halaman ini adalah penyajian ulang dalam bentuk web, bukan publikasi resmi BPS."
+      "ringkasan": "Cari indikator, saring menurut kategori, atau pilih triwulan untuk melihat angka periode sebelumnya.",
+      "ekonomi": "Produk Domestik Regional Bruto (PDRB) adalah nilai seluruh barang dan jasa yang dihasilkan di suatu wilayah dalam jangka waktu tertentu. PDRB disajikan atas dasar harga berlaku (nominal) dan harga konstan (riil).",
+      "kependudukan": "Jumlah penduduk Kutai Kartanegara **terbanyak kedua** di Kalimantan Timur. Sebagian besar berada di usia produktif.",
+      "manusia": "Indeks Pembangunan Manusia Kutai Kartanegara tahun 2026 mencapai **78,13**, termasuk kategori Tinggi. Angkanya naik setiap tahun sejak 2022.",
+      "kemiskinan": "Persentase penduduk miskin turun menjadi **6,72%** pada 2025. Namun indeks kedalaman (P1) dan keparahan (P2) naik, artinya pengeluaran penduduk miskin rata-rata makin jauh dari garis kemiskinan.",
+      "rekomendasi": "Lima rekomendasi dari Booklet Indikator Strategis Triwulan II 2026. Klik untuk membuka rinciannya.",
+      "sumber": "Angka di halaman ini disalin dari Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara. Pembaruan Triwulan III 2026 diambil dari Berita Resmi Statistik dan tabel BPS Provinsi Kalimantan Timur. Untuk keperluan resmi, gunakan publikasi asli BPS."
     },
     "peta": {
       "judul": "Peta Sebaran Kabupaten/Kota di Kalimantan Timur, 2025",
-      "sub": "Kartogram skematis — posisi kotak mendekati letak geografis. Klik atau arahkan kursor untuk melihat rincian.",
+      "sub": "Posisi kotak mendekati letak sebenarnya. Klik kotaknya untuk melihat rincian.",
       "catatan": "Kutai Kartanegara termasuk **5 besar** wilayah dengan angka kemiskinan tertinggi di Kalimantan Timur."
     },
     "generasi": {
       "judul": "Komposisi Penduduk Menurut Generasi, 2025",
-      "sub": "Gen Z dan Post Gen Z menyumbang lebih dari separuh penduduk — peluang bonus demografi."
+      "sub": "Lebih dari separuh penduduk adalah Gen Z dan Post Gen Z."
     },
     "catatanKependudukan": [
       {
         "judul": "Total Penduduk Kutai Kartanegara 2025",
         "warna": "",
-        "isi": "**845,62 ribu jiwa** (438,02 ribu laki-laki dan 407,60 ribu perempuan). Jumlah populasi tergolong cukup besar untuk ukuran kabupaten di Kalimantan Timur, yang menjadi modal penting sekaligus beban pembangunan jika tidak dikelola dengan baik."
+        "isi": "**845,62 ribu jiwa** (438,02 ribu laki-laki dan 407,60 ribu perempuan). Terbanyak kedua di Kalimantan Timur."
       },
       {
         "judul": "Ketenagakerjaan",
-        "isi": "TPAK **65,85%** menunjukkan lebih dari separuh penduduk usia kerja berpartisipasi aktif di pasar kerja; sisanya **34,15%** bukan angkatan kerja (bersekolah, mengurus rumah tangga, atau lainnya). TPT **4,61%** (Agustus 2026) tergolong relatif rendah dan terkendali — dari 100 angkatan kerja, sekitar 5 orang belum terserap pasar kerja. TPT naik 0,21 poin dari Agustus 2025 (4,40%), masih di bawah TPT Kalimantan Timur 5,23%.",
+        "isi": "TPAK **65,85%**: dari 100 penduduk usia kerja, sekitar 66 orang bekerja atau mencari kerja. Sisanya bersekolah, mengurus rumah tangga, atau lainnya. TPT **4,61%** (Agustus 2026): dari 100 angkatan kerja, sekitar 5 orang belum mendapat pekerjaan. TPT naik 0,21 poin dari Agustus 2025 (4,40%), masih di bawah TPT Kalimantan Timur 5,23%.",
         "warna": "teal"
       }
     ],
@@ -1126,7 +1126,7 @@ const DATA = {
     },
     "catatanSumber": "Tanda * menunjukkan angka sementara, ** angka sangat sementara, dan *** angka sangat sangat sementara, sesuai penulisan BPS. Angka kependudukan kabupaten/kota merupakan hasil proyeksi penduduk 2020–2035 berbasis Sensus Penduduk 2020.",
     "footer": {
-      "deskripsi": "Penyajian ulang Booklet Indikator Strategis Kabupaten Kutai Kartanegara Triwulan I dan II 2026 dalam bentuk dashboard web interaktif, dimutakhirkan dengan rilis resmi BPS (Triwulan III 2026). Bukan produk resmi Badan Pusat Statistik.",
+      "deskripsi": "Versi web dari Booklet Indikator Strategis Kabupaten Kutai Kartanegara Triwulan I dan II 2026, ditambah rilis resmi BPS sampai Triwulan III 2026. Untuk keperluan resmi, gunakan publikasi asli BPS.",
       "slogan": "Bersama data, wujudkan Kutai Kartanegara maju, inklusif, dan berkelanjutan."
     }
   },
@@ -1138,17 +1138,17 @@ const DATA = {
     "pdrbTw": {
       "periode": "TW II-2026",
       "pada": "2026-11-16T22:00:00.000Z",
-      "oleh": "pemutakhiran dari rilis BPS — Tabel PDRB triwulanan kab/kota BPS Kaltim (7 Sep 2026)"
+      "oleh": "pemutakhiran dari rilis BPS: Tabel PDRB triwulanan kab/kota BPS Kaltim (7 Sep 2026)"
     },
     "ipm": {
       "periode": "2026",
       "pada": "2026-11-16T22:00:00.000Z",
-      "oleh": "pemutakhiran dari rilis BPS — BRS BPS Kaltim No. 74/11/64/Th. XXIX (5 Nov 2026)"
+      "oleh": "pemutakhiran dari rilis BPS: BRS BPS Kaltim No. 74/11/64/Th. XXIX (5 Nov 2026)"
     },
     "naker": {
       "periode": "2026",
       "pada": "2026-11-16T22:00:00.000Z",
-      "oleh": "pemutakhiran dari rilis BPS — BRS BPS Kaltim No. 73/11/64/Th. XXIX (5 Nov 2026)"
+      "oleh": "pemutakhiran dari rilis BPS: BRS BPS Kaltim No. 73/11/64/Th. XXIX (5 Nov 2026)"
     },
     "periode": {
       "periode": "Triwulan III 2026",
@@ -1157,8 +1157,8 @@ const DATA = {
     }
   },
   "meta": {
-    "terbit": "2026-12-31T00:00:00+08:00",
-    "versi_berkas": "tw3-2026b",
+    "terbit": "2026-12-31T03:00:00+08:00",
+    "versi_berkas": "tw3-2026c",
     "catatan": "Pemutakhiran Triwulan III 2026 dari rilis resmi BPS (IPM 2026, TPT/TPAK Agustus 2026, PDRB TW II-2026)."
   }
 };

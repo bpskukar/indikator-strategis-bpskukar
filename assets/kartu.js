@@ -154,14 +154,14 @@
   }
   function teksWA(o) {
     var t = (o.kalimat || (o.label + " Kutai Kartanegara: " + fmt(o.value, o.dec) + (o.unit ? " " + o.unit : "") + (o.abbr ? " (" + o.abbr + ")" : "")));
-    return t + "\n— PINTAR Kukar, BPS Kabupaten Kutai Kartanegara\n" + (o.tautanPenuh || "https://pintar.datakukar.com/indikator-strategis-bpskukar/");
+    return t + "\n\nPINTAR Kukar, BPS Kabupaten Kutai Kartanegara\n" + (o.tautanPenuh || "https://pintar.datakukar.com/indikator-strategis-bpskukar/");
   }
   function bagikan(o) {
     return gambar(o).then(keBlob).then(function (blob) {
       var f = null;
       try { f = new File([blob], namaBerkas(o), { type: "image/png" }); } catch (e) { /* peramban lama */ }
       if (f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
-        return navigator.share({ files: [f], title: o.label + " — PINTAR Kukar", text: teksWA(o) }).then(function () { return "dibagikan"; }, function (e) {
+        return navigator.share({ files: [f], title: o.label + " | PINTAR Kukar", text: teksWA(o) }).then(function () { return "dibagikan"; }, function (e) {
           if (e && e.name === "AbortError") return "batal";
           return unduh(o).then(function () { return "diunduh"; });
         });

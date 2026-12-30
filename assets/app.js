@@ -179,7 +179,7 @@
         <div class="kpi__aksi">
           <a href="${T.katalog}?q=${q}" title="Cari data lengkapnya di Katalog Data PST">Minta data</a>
           <a href="${T.katalog}glosarium.html#${esc(glos)}" title="Definisi, cara menghitung, dan cara membaca angka ini">Artinya</a>
-          <a href="${T.katalog}?tanya=${tanya}" data-tanya="${esc('berapa ' + it.label + ' Kukar?')}" title="Tanyakan ke asisten PST — terbuka di halaman ini">Tanya</a>
+          <a href="${T.katalog}?tanya=${tanya}" data-tanya="${esc('berapa ' + it.label + ' Kukar?')}" title="Tanyakan ke asisten PST">Tanya</a>
           <button type="button" class="kpi__bagi" data-bagi="${esc(it.id)}" title="Unduh atau bagikan kartu angka ini (PNG)" aria-label="Bagikan kartu ${esc(it.label)}">${ICON.bagi}</button>
         </div>
       </article>`;
@@ -542,9 +542,9 @@
       data: {
         labels: (k.label || []).map(String),
         datasets: [
-          { type: 'bar', label: 'P1 — Indeks Kedalaman Kemiskinan', data: deret(k.p1), backgroundColor: cssVar('--amber'), borderRadius: 5, maxBarThickness: 34, order: 2 },
-          { type: 'bar', label: 'P2 — Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: cssVar('--plum'), borderRadius: 5, maxBarThickness: 34, order: 2 },
-          { type: 'line', label: 'P0 — Persentase Penduduk Miskin (%)', data: deret(k.p0), yAxisID: 'y1',
+          { type: 'bar', label: 'P1: Indeks Kedalaman Kemiskinan', data: deret(k.p1), backgroundColor: cssVar('--amber'), borderRadius: 5, maxBarThickness: 34, order: 2 },
+          { type: 'bar', label: 'P2: Indeks Keparahan Kemiskinan', data: deret(k.p2), backgroundColor: cssVar('--plum'), borderRadius: 5, maxBarThickness: 34, order: 2 },
+          { type: 'line', label: 'P0: Persentase Penduduk Miskin (%)', data: deret(k.p0), yAxisID: 'y1',
             borderColor: cssVar('--teal'), backgroundColor: cssVar('--teal'),
             borderWidth: 3, tension: .3, pointRadius: 5, pointHoverRadius: 8,
             pointBackgroundColor: cssVar('--surface'), pointBorderWidth: 3, order: 1 }
@@ -809,10 +809,10 @@
       return isNaN(d) ? '' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Makassar' });
     };
     const ket = {
-      server: `Isi versi ${INFO.versi || '-'}${INFO.diubah_pada ? ', diperbarui ' + tgl(INFO.diubah_pada) : ''} — dikelola lewat Ruang Pegawai PST.`,
+      server: `Isi versi ${INFO.versi || '-'}${INFO.diubah_pada ? ', diperbarui ' + tgl(INFO.diubah_pada) : ''}. Dikelola lewat Ruang Pegawai PST.`,
       cache:  `Server tidak terjangkau; menampilkan salinan terakhir (versi ${INFO.versi || '-'}).`,
-      berkas: `Isi versi berkas ${tgl(INFO.diubah_pada)} (assets/data.js${INFO.server && INFO.server.versi ? ' — lebih baru daripada isi server versi ' + INFO.server.versi : ''}); dikelola lewat GitHub dan Ruang Pegawai PST.`,
-      draf:   'PRATINJAU DRAF — belum diterbitkan.',
+      berkas: `Isi versi berkas ${tgl(INFO.diubah_pada)} (assets/data.js${INFO.server && INFO.server.versi ? ', lebih baru daripada isi server versi ' + INFO.server.versi : ''}); dikelola lewat GitHub dan Ruang Pegawai PST.`,
+      draf:   'PRATINJAU DRAF, belum diterbitkan.',
       demo:   `Mode demo: isi dari simpanan peramban (versi ${INFO.versi || '-'}).`,
       awal:   'Isi dari berkas awal (assets/data.js).'
     };
