@@ -27,11 +27,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231b" data-situs="indikator"></script>
+<script src="/assets/pintar.js?v=20261231c" data-situs="indikator"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
-<link rel="stylesheet" href="assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
+<link rel="stylesheet" href="assets/style.css?v=20261231c">
 </head>
 <body>
 
@@ -40,27 +40,27 @@
 </div>
 
 <!-- ============================ HERO ============================ -->
-<section class="hero" id="top">
-  <div class="hero__in hero__grid">
+<section class="hero hero--tumpu" id="top">
+  <div class="hero__in hero__baris">
     <div>
-      <p class="kicker">BPS Kabupaten Kutai Kartanegara · Indikator Strategis</p>
-      <h1 id="heroJudul">Potret <em>pembangunan daerah</em> Kutai Kartanegara dalam angka</h1>
+      <h1 id="heroJudul">Potret pembangunan daerah Kutai Kartanegara dalam angka</h1>
       <p class="lede" id="heroLede">Angka kependudukan, ketenagakerjaan, ekonomi, pembangunan manusia, dan kemiskinan Kutai Kartanegara. Diambil dari Booklet Indikator Strategis Triwulan I dan II 2026 dan rilis resmi BPS sampai Triwulan III 2026.</p>
-      <div class="hero__aksi">
-        <a class="btn" href="#ringkasan">Lihat semua indikator</a>
-        <a class="btn btn--garis" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a>
-      </div>
     </div>
-
-    <aside class="hpanel" aria-label="Periode dan angka utama">
-      <p class="hpanel__j js-periode-nama">Periode data</p>
-      <p class="hpanel__k"><span class="js-periode-vol"></span></p>
-      <p class="versi-pill" id="heroVersi" hidden title="Tanggal isi situs ini terakhir diterbitkan dari Ruang Pegawai PST"></p>
-      <div class="seg" data-seg="periode" role="group" aria-label="Pilih periode"></div>
-      <div class="mini-grid" id="heroMini"></div>
-    </aside>
+    <div class="hero__aksi"><a class="btn" href="/katalog-data-bpskukar/" data-pintar="katalog">Minta data ke PST</a></div>
   </div>
 </section>
+
+<!-- papan angka utama: isinya dari teks.hero.mini di Ruang Pegawai -->
+<div class="wrap tumpu">
+  <div class="papan papan--5">
+    <div class="papan__i papan__periode">
+      <span class="papan__l">Periode terbaru</span>
+      <span class="papan__n papan__n--teks" id="periodeTerbaru">&nbsp;</span>
+      <span class="papan__k"><span id="periodeSumber"></span><span class="versi-pill" id="heroVersi" hidden title="Tanggal isi situs ini terakhir diterbitkan dari Ruang Pegawai PST"></span></span>
+    </div>
+    <div class="papan__sel" id="heroMini"></div>
+  </div>
+</div>
 
 <!-- ============================ RINGKASAN ============================ -->
 <section class="block" id="ringkasan">
@@ -322,11 +322,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 <!-- Satu sumber kunci: konfigurasi Supabase dibaca dari situs katalog (satu domain).
      Bila berkas itu tidak ada (mis. dibuka lokal), situs tetap jalan memakai assets/data.js. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231b"></script>
-<script src="assets/data.js?v=20261231b"></script>
-<script src="assets/muat.js?v=20261231b"></script>
-<script src="assets/kartu.js?v=20261231b"></script>
-<script src="assets/app.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231b" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231c"></script>
+<script src="assets/data.js?v=20261231c"></script>
+<script src="assets/muat.js?v=20261231c"></script>
+<script src="assets/kartu.js?v=20261231c"></script>
+<script src="assets/app.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231c" defer></script>
 </body>
 </html>
