@@ -15,7 +15,7 @@ dan gerbang layanan **Katalog Data & PST** (https://pintar.datakukar.com/katalog
 
 | Fitur | Keterangan |
 |---|---|
-| **Pemilih periode** | Bandingkan Triwulan I dan Triwulan II 2026. Booklet TW II menambahkan indikator kemiskinan (P0) dan penduduk rentan miskin. |
+| **Pemilih periode** | Triwulan I, II, dan III 2026. Booklet TW II menambahkan indikator kemiskinan (P0) dan penduduk rentan miskin. |
 | **Pencarian & filter** | Cari indikator berdasarkan nama/keterangan, atau saring berdasarkan kategori (demografi, ketenagakerjaan, ekonomi, pembangunan manusia, pemerataan). |
 | **Grafik interaktif** | 5 grafik Chart.js: PDRB triwulanan & tahunan (kombinasi batang + garis), tren IPM 2021–2025, komposisi generasi, indeks kemiskinan P0/P1/P2, dan garis kemiskinan. |
 | **Peta Kaltim** | 10 kabupaten/kota dengan pewarnaan choropleth. Bisa dialihkan antara jumlah penduduk dan angka kemiskinan; klik untuk melihat rincian. |
